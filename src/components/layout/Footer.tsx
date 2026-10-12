@@ -6,13 +6,13 @@ import { VSS_CREATOR } from '@/lib/vss-data';
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-800/80 bg-slate-950 text-slate-400 text-xs font-sans">
+    <footer className="border-t border-slate-700/60 bg-slate-900/80 text-slate-400 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
           {/* Brand & Creator Bio Column */}
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center space-x-2.5">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-emerald-500 p-0.5">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-400 to-sky-400 p-0.5">
                 <div className="w-full h-full bg-slate-950 rounded-[6px] flex items-center justify-center font-mono font-bold text-cyan-400 text-xs">
                   VSS
                 </div>
@@ -24,16 +24,16 @@ export function Footer() {
             <p className="text-slate-400 leading-relaxed text-xs max-w-sm">
               Very Simple Syntax — A lightweight, readable, general-purpose programming language compiled in C with ARC memory management and native OS worker-thread concurrency.
             </p>
-            <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 space-y-1">
-              <div className="flex items-center space-x-1.5 font-semibold text-cyan-400">
-                <User className="w-3.5 h-3.5 text-cyan-400" />
+            <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-300 space-y-1">
+              <div className="flex items-center space-x-1.5 font-semibold text-cyan-300">
+                <User className="w-3.5 h-3.5 text-cyan-300" />
                 <span>Created & Invented by {VSS_CREATOR.name}</span>
               </div>
               <p className="text-[11px] text-slate-400">
                 Lead Compiler Architect & Author of the VSS language specification and stack-based VM implementation.
               </p>
               <div className="pt-1.5 flex items-center flex-wrap gap-2 text-[11px]">
-                <Link href="/creator" className="text-cyan-400 hover:underline flex items-center space-x-1">
+                <Link href="/creator" className="text-cyan-300 hover:underline flex items-center space-x-1">
                   <span>Authoritative Creator Bio</span>
                 </Link>
                 <a href={VSS_CREATOR.githubUrl} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-slate-200 flex items-center space-x-1">
@@ -103,7 +103,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500">
+        <div className="pt-8 border-t border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500">
           <p>© {new Date().getFullYear()} VSS Language. Designed & Created by <strong className="text-slate-300 font-semibold">Vooka Sai Siddharth</strong>. MIT License.</p>
           <div className="flex items-center space-x-4">
             <Link href="/sitemap.xml" className="hover:text-slate-400 transition">Sitemap</Link>

@@ -47,13 +47,13 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/70 backdrop-blur-md border-border-opacity-60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           
           {/* LEFT: Logo & Version Selector */}
           <div className="flex items-center space-x-3 shrink-0">
             <Link href="/" className="flex items-center space-x-2.5 group">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-sky-400 to-indigo-500 p-0.5 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 via-sky-400 to-indigo-500 p-0.5 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
                 <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center font-mono font-bold text-cyan-400 text-sm">
                   VSS
                 </div>
@@ -72,18 +72,18 @@ export function Navbar() {
             <div className="relative hidden md:block" ref={versionRef}>
               <button
                 onClick={() => setIsVersionDropdownOpen(!isVersionDropdownOpen)}
-                className="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-mono text-cyan-400 transition"
+                className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-card border border-border hover:border-cyan-400/40 text-sm font-mono text-foreground transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50"
               >
                 <span>{activeVersion.version}</span>
-                <span className="px-1 py-0.2 rounded text-[9px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 uppercase">
+                <span className="px-1 py-0.2 rounded text-[9px] font-bold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 uppercase">
                   {activeVersion.status}
                 </span>
-                <ChevronDown className="w-3 h-3 text-slate-400" />
+                <ChevronDown className="w-3 h-3 text-cyan-400 transition-transform" />
               </button>
 
               {isVersionDropdownOpen && (
-                <div className="absolute top-full left-0 mt-2 w-56 rounded-xl bg-slate-900 border border-slate-800 shadow-xl p-1.5 z-50 font-sans text-xs">
-                  <div className="px-2 py-1 text-[10px] font-mono text-slate-400 uppercase font-bold">
+                <div className="absolute top-full left-0 mt-2 w-56 rounded-2xl bg-card border border-border shadow-xl p-2 z-50 font-sans text-xs">
+                  <div className="px-2 py-1 text-[10px] font-mono text-cyan-400 uppercase font-bold">
                     VSS Releases
                   </div>
                   {VSS_VERSIONS.map((v) => (
@@ -91,9 +91,9 @@ export function Navbar() {
                       key={v.version}
                       href={v.docUrl}
                       onClick={() => setIsVersionDropdownOpen(false)}
-                      className="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-slate-800 transition"
+                      className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-background transition"
                     >
-                      <span className="font-mono text-slate-200 font-semibold">{v.name}</span>
+                      <span className="font-mono text-foreground font-semibold">{v.name}</span>
                       <span className="text-[10px] text-cyan-400">{v.status}</span>
                     </Link>
                   ))}
@@ -165,17 +165,17 @@ export function Navbar() {
                 onClick={() => setIsTopicsDropdownOpen(!isTopicsDropdownOpen)}
                 className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition ${
                   isTopicsDropdownOpen || topicLinks.some(t => pathname === t.href)
-                    ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-900'
+                    ? 'bg-cyan-400/10 text-cyan-300 border border-cyan-400/20'
+                    : 'text-foreground hover:text-cyan-400 hover:bg-card'
                 }`}
               >
                 <span>TOPICS</span>
-                <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform ${isTopicsDropdownOpen ? 'rotate-180 text-cyan-400' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 text-cyan-400 transition-transform ${isTopicsDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {isTopicsDropdownOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-2 z-50 font-sans">
-                  <div className="px-3 py-1.5 text-[10px] font-mono text-cyan-400 uppercase font-bold border-b border-slate-800/80 mb-1">
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 rounded-2xl bg-card border border-border shadow-2xl p-2 z-50 font-sans">
+                  <div className="px-3 py-1.5 text-[10px] font-mono text-cyan-400 uppercase font-bold border-b border-border/80 mb-1">
                     VSS Learning Modules
                   </div>
                   <div className="space-y-0.5">
@@ -188,17 +188,17 @@ export function Navbar() {
                           href={topic.href}
                           onClick={() => setIsTopicsDropdownOpen(false)}
                           className={`flex items-start space-x-3 p-2.5 rounded-xl transition ${
-                            isTopicActive ? 'bg-cyan-500/10 border border-cyan-500/30' : 'hover:bg-slate-800/70'
+                            isTopicActive ? 'bg-cyan-400/10 border border-cyan-400/20' : 'hover:bg-background'
                           }`}
                         >
-                          <div className="p-1.5 rounded-lg bg-slate-800 text-cyan-400 shrink-0 mt-0.5">
+                          <div className="p-1.5 rounded-lg bg-border text-cyan-400 shrink-0 mt-0.5">
                             <Icon className="w-4 h-4" />
                           </div>
                           <div>
-                            <div className="text-xs font-bold text-slate-100 flex items-center justify-between">
+                            <div className="text-xs font-bold text-foreground flex items-center justify-between">
                               <span>{topic.name}</span>
                             </div>
-                            <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                            <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
                               {topic.desc}
                             </p>
                           </div>
@@ -216,11 +216,11 @@ export function Navbar() {
             {/* Search Trigger */}
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-slate-200 text-xs transition font-sans"
+              className="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-card border border-border hover:border-cyan-400/40 text-foreground hover:text-cyan-300 transition font-sans"
             >
               <Search className="w-3.5 h-3.5 text-cyan-400" />
-              <span className="hidden sm:inline text-slate-300">Search VSS...</span>
-              <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-slate-800 rounded border border-slate-700 text-slate-400">
+              <span className="hidden sm:inline text-cyan-300">Search VSS...</span>
+              <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-border rounded border-border text-foreground">
                 Cmd+K
               </kbd>
             </button>
@@ -230,11 +230,11 @@ export function Navbar() {
               href="https://github.com/siddharth-1118"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition text-xs"
+              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-card border border-border hover:border-cyan-400/40 text-foreground hover:text-cyan-300 transition text-xs"
               title="Vooka Sai Siddharth GitHub Profile"
             >
-              <GithubIcon className="w-4 h-4 text-slate-200" />
-              <span className="hidden md:inline font-mono text-xs text-slate-300">GitHub</span>
+              <GithubIcon className="w-4 h-4 text-cyan-300" />
+              <span className="hidden md:inline font-mono text-xs text-cyan-300">GitHub</span>
             </a>
 
             {/* LinkedIn Profile */}
@@ -242,19 +242,19 @@ export function Navbar() {
               href="https://www.linkedin.com/in/vooka-sai-siddharth"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-cyan-400 transition text-xs"
+              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-card border border-border hover:border-cyan-400/40 text-foreground hover:text-cyan-300 transition text-xs"
               title="Vooka Sai Siddharth LinkedIn Profile"
             >
-              <span className="font-mono font-bold text-xs text-cyan-400">in</span>
-              <span className="hidden md:inline font-mono text-xs text-slate-300">LinkedIn</span>
+              <span className="font-mono font-bold text-xs text-cyan-300">in</span>
+              <span className="hidden md:inline font-mono text-xs text-cyan-300">LinkedIn</span>
             </a>
 
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200"
+              className="lg:hidden p-2 rounded-xl bg-card border border-border hover:border-cyan-400/40 text-foreground hover:text-cyan-300"
             >
-              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isMobileMenuOpen ? <X className="w-5 h-5 text-cyan-400" /> : <Menu className="w-5 h-5 text-cyan-400" />}
             </button>
           </div>
         </div>
