@@ -222,7 +222,7 @@ export default function CapabilitiesPage() {
                     <h2 className="text-xl font-bold text-white">{c.title}</h2>
                     <p className="text-xs text-slate-400 mt-0.5">{c.desc}</p>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 whitespace-nowrap shrink-0">
                     100% Parity
                   </span>
                 </div>

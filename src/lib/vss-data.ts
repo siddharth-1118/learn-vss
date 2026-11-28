@@ -22,6 +22,8 @@ export interface CreatorProfile {
   role: string;
   bio: string;
   githubUrl: string;
+  repoUrl: string;
+  releasesUrl: string;
   linkedinUrl: string;
   vscodeExtUrl: string;
   wingetPackage: string;
@@ -32,85 +34,72 @@ export const VSS_CREATOR: CreatorProfile = {
   name: "Vooka Sai Siddharth",
   handle: "siddharth-1118",
   role: "Creator, Inventor & Lead Compiler Architect of VSS",
-  bio: "Vooka Sai Siddharth created the VSS (Very Simple Syntax) Programming Language to provide a readable, beginner-friendly yet highly powerful general-purpose programming language compiled in pure C with Automatic Reference Counting (ARC) and zero-cost multithreaded concurrency.",
+  bio: "Vooka Sai Siddharth created the VSS (Very Simple Syntax) Programming Language to provide a readable, English-like general-purpose language compiled in pure C with Automatic Reference Counting (ARC), Python-level library parity, and native OS worker-thread concurrency.",
   githubUrl: "https://github.com/siddharth-1118",
+  repoUrl: "https://github.com/siddharth-1118/vss-language",
+  releasesUrl: "https://github.com/siddharth-1118/vss-language/releases",
   linkedinUrl: "https://www.linkedin.com/in/vooka-sai-siddharth",
   vscodeExtUrl: "https://marketplace.visualstudio.com/items?itemName=saisiddharth.vss-language",
   wingetPackage: "VSS.VSS",
   milestones: [
     { year: "2024", event: "Designed the initial VSS language spec & baseline C interpreter." },
     { year: "2025", event: "Released VSS 2.2.2 with WinGet package (VSS.VSS) and official VS Code extension." },
-    { year: "2026 (Q1)", event: "Engineered VSS 3.0.0 — complete general-purpose language expansion (35 standard modules, SQLite ORM, HTTP server/client, Webview GUI)." },
-    { year: "2026 (Q3)", event: "Engineered VSS 3.1.0 — native OS worker-thread concurrency system (tasks, await, channels, mutexes, parallel each, lock-free atomics)." }
+    { year: "2026 (Q1)", event: "Engineered VSS 3.0.0 — 35+ standard modules, SQLite ORM, HTTP server/client, and Webview GUI." },
+    { year: "2026 (Q3)", event: "Engineered VSS 3.1.0 — native OS worker-thread concurrency (tasks, await, channels, mutexes, parallel loops, lock-free atomics)." },
+    { year: "2026 (Q4)", event: "Shipped VSS 3.4.0 — DataFrames, Autograd, Statistics, Vector Embeddings, HTML DOM, Lockfiles, List & Map Comprehensions, and in / not in membership." }
   ]
 };
 
 export const VSS_VERSIONS: VersionInfo[] = [
   {
-    version: "v3.1",
-    name: "VSS 3.1.0 (Concurrency & Parallel Engine)",
+    version: "v3.4",
+    name: "VSS 3.4.0 (Python Parity & AI/Data)",
     status: "Latest",
+    releaseDate: "November 2026",
+    docUrl: "/docs",
+    highlights: [
+      "List & Map Comprehensions (`[ x * x each x in nums when cond ]`)",
+      "Membership Operators (`in` / `not in`) and Indexed Item Assignment",
+      "Tabular DataFrames, Reverse-Mode Autograd DAGs & Vector Embeddings",
+      "Statistical Distributions, HTML DOM Parser & Cryptographic Lockfiles",
+      "Cross-platform C11 builds with Compiler Explorer JSON pipeline"
+    ]
+  },
+  {
+    version: "v3.1",
+    name: "VSS 3.1.0 (Concurrency Engine)",
+    status: "Stable",
     releaseDate: "September 2026",
     docUrl: "/docs/v3-1",
     highlights: [
       "OS Worker Thread Pool & `start task(...)` / `await` execution",
-      "Parallel Iteration: `parallel each item in list`",
+      "Parallel Iteration: `parallel item in list`",
       "Message Passing Channels: `channel_create`, `channel_send`, `channel_recv`",
-      "Block-scoped Mutexes: `lock mtx ... finish`",
-      "Lock-free Atomic Primitives: `atomic_create`, `atomic_add`, `atomic_get`",
-      "Concurrent Collections: `collections.ConcurrentMap()`, `collections.ConcurrentQueue()`"
+      "Block-scoped Mutexes & Lock-free Atomic Primitives"
     ]
   },
   {
     version: "v3.0",
-    name: "VSS 3.0.0 (General-Purpose Language)",
+    name: "VSS 3.0.0 (General-Purpose Core)",
     status: "Stable",
     releaseDate: "March 2026",
-    docUrl: "/docs/v3",
+    docUrl: "/capabilities",
     highlights: [
-      "Complete General-Purpose capability parity with C, Python, Go, Java, Rust",
-      "Interactive Stdin (`ask <var>`) with dynamic type casting",
-      "Exception Trapping (`attempt ... rescue ... finish`)",
-      "Native SQLite 3 Integration & ORM QueryBuilder",
-      "HTTP Client & Builtin Web Server (`web.route`, `web.serve`)",
-      "Native Desktop WebView GUI (`gui.create_window`)"
+      "General-purpose capability parity with Python, C, and Go workflows",
+      "Interactive Stdin (`ask`), Exception Trapping (`attempt` / `rescue`)",
+      "Native SQLite 3 Integration, HTTP Server & Native WebView GUI"
     ]
   },
   {
     version: "v2.2.2",
-    name: "VSS 2.2.2 (Ecosystem Release)",
+    name: "VSS 2.2.2 (Foundation)",
     status: "Legacy",
     releaseDate: "2025",
-    docUrl: "/docs/v2-2-2",
+    docUrl: "/language",
     highlights: [
-      "Official VS Code Syntax & IntelliSense extension",
-      "WinGet Package distribution (`winget install VSS.VSS`)",
-      "Basic OOP Shapes, Blueprints & Pattern Matching (`choose`)",
-      "Standard Library expansion (math, string, file, json)"
-    ]
-  },
-  {
-    version: "v2.0",
-    name: "VSS 2.0",
-    status: "Legacy",
-    releaseDate: "2025",
-    docUrl: "/docs/v2",
-    highlights: [
-      "Stack-based Bytecode Virtual Machine compiled in pure C",
-      "Automatic Reference Counting (ARC) memory manager",
-      "Lexical Closures and Lambda functions"
-    ]
-  },
-  {
-    version: "v1.0",
-    name: "VSS 1.0 (Initial Spec)",
-    status: "Legacy",
-    releaseDate: "2024",
-    docUrl: "/docs/v1",
-    highlights: [
-      "Original VSS English-like syntax spec",
-      "Tree-walk interpreter prototype",
-      "Basic primitives (`say`, `make`, `when`, `repeat`)"
+      "WinGet distribution (`winget install VSS.VSS`) & VS Code Extension",
+      "Bytecode Stack VM with Automatic Reference Counting (ARC)",
+      "Shapes OOP, Pattern Matching (`choose`), and Lexical Closures"
     ]
   }
 ];
@@ -118,66 +107,114 @@ export const VSS_VERSIONS: VersionInfo[] = [
 export const SEARCH_INDEX: SearchItem[] = [
   {
     id: "learn-vss-academy",
-    title: "Learn VSS Programming Language — Zero to Hero Academy",
+    title: "Learn VSS Academy — Zero to Architect",
     category: "Learn",
     url: "/learn",
-    description: "Complete structured learning roadmap from absolute zero programming knowledge to building real software in VSS.",
-    keywords: ["learn", "academy", "course", "tutorial", "zero", "roadmap", "how to program"]
+    description: "Structured roadmap covering fundamentals, collections, OOP, databases, web servers, and OS concurrency.",
+    keywords: ["learn", "academy", "course", "tutorial", "zero", "roadmap", "lessons"]
   },
   {
-    id: "learn-beginner-variables",
-    title: "Lesson: How to Create Variables (`make` & `keep`)",
-    category: "Learn",
-    url: "/learn/beginner/04-variables-and-constants",
-    description: "Step-by-step beginner lesson explaining what variables are and how to create them in VSS.",
-    keywords: ["how to create a variable", "variables", "make", "keep", "becomes", "store data", "beginner"]
+    id: "cloud-ide-deploy",
+    title: "VSS Cloud Playground & App Deployer",
+    category: "Compiler",
+    url: "/deploy",
+    description: "Interactive browser editor to test VSS templates, inspect simulated execution output, and preview live demo endpoints.",
+    keywords: ["ide", "playground", "deploy", "run", "editor", "sandbox", "webserver", "dataframe"]
   },
   {
-    id: "learn-from-scratch",
-    title: "I've Never Programmed Before — Absolute Beginner Path",
-    category: "Learn",
-    url: "/learn/from-scratch",
-    description: "Explains code, compilers, variables, loops, and functions in ultra-simple English before introducing VSS.",
-    keywords: ["never programmed before", "what is code", "what is variable", "beginner", "from zero"]
+    id: "capabilities-parity",
+    title: "VSS 3.4 Capabilities & Python Parity Matrix",
+    category: "Standard Library",
+    url: "/capabilities",
+    description: "Explore DataFrames, Autograd, Linear Algebra, Plotting, Web APIs, Comprehensions, and DevFusion 4.0 Smart Campus.",
+    keywords: ["capabilities", "python", "dataframe", "autograd", "matrix", "plot", "comprehension", "parity"]
   },
   {
     id: "vss-cheatsheet",
-    title: "VSS Syntax Cheat Sheet",
+    title: "VSS Syntax Cheat Sheet (30-Min Fast Track)",
     category: "Learn",
     url: "/cheatsheet",
-    description: "Concise 30-minute syntax cheat sheet for experienced developers transitioning to VSS.",
-    keywords: ["cheatsheet", "cheat sheet", "syntax", "quickstart", "fast", "30 minutes"]
+    description: "Concise syntax reference for experienced developers moving from Python, C, Go, Java, or Rust.",
+    keywords: ["cheatsheet", "cheat sheet", "syntax", "quickstart", "fast", "variables", "loops"]
+  },
+  {
+    id: "install-guide",
+    title: "Install VSS CLI (Windows, Linux, macOS)",
+    category: "Docs",
+    url: "/install",
+    description: "Install via WinGet (`winget install VSS.VSS`), GitHub release binaries, or compile cleanly from C11 source.",
+    keywords: ["install", "winget", "windows", "linux", "macos", "download", "gcc", "make", "msvc"]
   },
   {
     id: "getting-started",
     title: "Getting Started with VSS",
     category: "Docs",
     url: "/getting-started",
-    description: "Learn how to write, compile, and run your first VSS program.",
-    keywords: ["getting started", "tutorial", "hello world", "installation", "quickstart"]
-  },
-  {
-    id: "install-guide",
-    title: "VSS Installation Guide",
-    category: "Docs",
-    url: "/install",
-    description: "Install VSS on Windows (WinGet / PowerShell), Linux, and macOS.",
-    keywords: ["install", "winget", "windows", "linux", "macos", "download", "path"]
+    description: "Write, compile, and run your first VSS program in under 5 minutes.",
+    keywords: ["getting started", "tutorial", "hello world", "first program", "quickstart"]
   },
   {
     id: "vss-3-1-concurrency",
-    title: "VSS 3.1 Concurrency & Parallel System",
+    title: "VSS Concurrency & Parallel Engine (OS Threads)",
     category: "Docs",
     url: "/docs/v3-1",
-    description: "Master background tasks, worker thread pools, channels, mutexes, atomics, and parallel each loops in VSS 3.1.",
-    keywords: ["concurrency", "tasks", "start task", "await", "channel", "mutex", "lock", "atomic", "parallel each", "worker thread"]
+    description: "Master background tasks, worker thread pools, channels, mutexes, atomics, and parallel loops.",
+    keywords: ["concurrency", "tasks", "start", "await", "channel", "mutex", "atomic", "parallel", "threads"]
+  },
+  {
+    id: "language-spec",
+    title: "VSS Language Grammar & Syntax Manual",
+    category: "Docs",
+    url: "/language",
+    description: "Formal grammar rules for declarations, conditionals, pattern matching, loops, comprehensions, and concurrency.",
+    keywords: ["grammar", "spec", "specification", "keywords", "syntax", "manual"]
+  },
+  {
+    id: "dsa-course",
+    title: "Data Structures & Algorithms in VSS",
+    category: "Examples",
+    url: "/dsa",
+    description: "Arrays, strings, binary search, sorting algorithms, stacks, queues, trees, and time/space complexity.",
+    keywords: ["dsa", "algorithms", "data structures", "sorting", "search", "complexity"]
+  },
+  {
+    id: "programs-library",
+    title: "VSS Programs & Code Examples Library",
+    category: "Examples",
+    url: "/programs",
+    description: "Browse runnable VSS snippets covering collections, strings, algorithms, and standard modules.",
+    keywords: ["programs", "examples", "snippets", "code", "library"]
+  },
+  {
+    id: "database-sqlite",
+    title: "SQLite 3 & Database Persistence in VSS",
+    category: "Standard Library",
+    url: "/database",
+    description: "Open SQLite databases, execute SQL queries, and work with persistent tables in native VSS.",
+    keywords: ["database", "sqlite", "sql", "orm", "storage"]
+  },
+  {
+    id: "web-dev-server",
+    title: "HTTP Web Servers & REST APIs in VSS",
+    category: "Standard Library",
+    url: "/web-development",
+    description: "Create route handlers, JSON endpoints, and multi-threaded HTTP services using built-in web modules.",
+    keywords: ["web", "http", "server", "api", "json", "rest"]
+  },
+  {
+    id: "learn-from-scratch",
+    title: "Absolute Beginner Path — Never Programmed Before",
+    category: "Learn",
+    url: "/learn/from-scratch",
+    description: "Plain-English introduction to code, variables, conditions, and loops before Lesson 1.",
+    keywords: ["never programmed before", "what is code", "what is variable", "beginner", "from zero"]
   },
   {
     id: "creator-vooka-sai-siddharth",
     title: "Creator of VSS — Vooka Sai Siddharth",
     category: "General",
     url: "/creator",
-    description: "Official bio, history, and development vision of VSS creator Vooka Sai Siddharth.",
-    keywords: ["creator", "inventor", "author", "vooka", "sai", "siddharth", "who created vss", "who invented vss"]
+    description: "Official creator profile, language milestones, GitHub, and VS Code extension attribution.",
+    keywords: ["creator", "inventor", "author", "vooka", "sai", "siddharth", "who created vss"]
   }
 ];

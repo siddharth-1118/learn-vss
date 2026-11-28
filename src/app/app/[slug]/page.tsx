@@ -39,7 +39,7 @@ export default function VSSLiveAppPage({ params }: { params: Promise<{ slug: str
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans flex flex-col">
       {/* Top VSS Platform Header Bar */}
-      <header className="bg-slate-900 border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+      <div className="bg-slate-900 border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center space-x-3">
           <Link
             href="/deploy"
@@ -71,7 +71,7 @@ export default function VSSLiveAppPage({ params }: { params: Promise<{ slug: str
             HTTPS Live SSL
           </span>
         </div>
-      </header>
+      </div>
 
       {/* Subdomain & Endpoint Navigation Bar */}
       <div className="bg-slate-950 border-b border-slate-800/80 px-4 py-2.5 flex items-center justify-between text-xs font-mono">
@@ -119,7 +119,7 @@ export default function VSSLiveAppPage({ params }: { params: Promise<{ slug: str
       </div>
 
       {/* Main Render Window */}
-      <main className="flex-1 p-6 max-w-6xl mx-auto w-full">
+      <section className="flex-1 p-6 max-w-6xl mx-auto w-full">
         {isSmartCampus ? (
           /* Smart Campus Platform Dashboard */
           <div className="space-y-6">
@@ -246,7 +246,7 @@ export default function VSSLiveAppPage({ params }: { params: Promise<{ slug: str
               <div className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
-                    <div className="text-xs text-slate-400 font-mono">Today's Lectures</div>
+                    <div className="text-xs text-slate-400 font-mono">Today&apos;s Lectures</div>
                     <div className="text-2xl font-mono font-extrabold text-cyan-400 mt-2">4 Classes</div>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
@@ -335,8 +335,8 @@ export default function VSSLiveAppPage({ params }: { params: Promise<{ slug: str
                 <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 font-mono text-xs space-y-3">
                   <div className="text-white font-bold text-sm">System Audit Logs & Security Checks</div>
                   <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-1 text-slate-300 leading-relaxed">
-                    <div>[09:14:22] Google OAuth 2.0 Login: user 'siddharth@vss.edu' authenticated successfully.</div>
-                    <div>[09:18:05] Attendance Session created by Faculty 'Prof. Sharma' for CSE-3A.</div>
+                    <div>[09:14:22] Google OAuth 2.0 Login: user &apos;siddharth@vss.edu&apos; authenticated successfully.</div>
+                    <div>[09:18:05] Attendance Session created by Faculty &apos;Prof. Sharma&apos; for CSE-3A.</div>
                     <div>[09:22:11] Security: Password hashing (Argon2), JWT token verified.</div>
                     <div>[09:25:40] VSS Runtime Memory: 1.4 MB used, zero leaks reported by ARC engine.</div>
                   </div>
@@ -443,12 +443,12 @@ HTTP/1.1 200 OK (Content-Type: text/html)`}
             </div>
           </div>
         )}
-      </main>
+      </section>
 
-      {/* Footer */}
-      <footer className="border-t border-slate-800/80 bg-slate-950 px-4 py-4 text-center text-xs text-slate-500 font-mono">
-        VSS Language Web Platform • Powered by VSS VM 3.1.0 • Created by Vooka Sai Siddharth
-      </footer>
+      {/* Platform Status Bar */}
+      <div className="border-t border-slate-800/80 bg-slate-950 px-4 py-4 text-center text-xs text-slate-500 font-mono">
+        VSS Language Web Platform • Powered by VSS VM 3.4.0 • Created by Vooka Sai Siddharth
+      </div>
     </div>
   );
 }

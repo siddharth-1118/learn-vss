@@ -1,124 +1,73 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #f8f9fa;
-  --foreground: #1e293b;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --accent: #0891b2;
+  --accent-soft: rgba(8, 145, 178, 0.1);
+}
+
+.dark {
+  --background: #060a14;
+  --foreground: #f1f5f9;
+  --card: #0c1324;
+  --card-foreground: #f8fafc;
+  --muted: #111b33;
+  --muted-foreground: #94a3b8;
+  --border: #1e293b;
+  --input: #334155;
+  --accent: #22d3ee;
+  --accent-soft: rgba(34, 211, 238, 0.12);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, "Cascadia Code", "Fira Code", Menlo, Consolas, monospace;
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
-
-  --color-card: var(--background);
-  --color-border: var(--slate-700);
-  --color-muted-foreground: var(--slate-500);
-  --color-input: var(--slate-200);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f172a;
-    --foreground: #f1f5f9;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
 }
 
-/* CSS Variables for enhanced theming */
-:root {
-  --cyan-50: #e4fdfa;
-  --cyan-100: #dde8e6;
-  --cyan-400: #67e8f9;
-  --cyan-500: #0891b2;
-  --cyan-600: #0e7490;
-  --cyan-950: #0f172a;
-
-  --sky-50: #f0f9ff;
-  --sky-400: #0891b2;
-  --sky-600: #0e7490;
-
-  --indigo-50: #e0e7ff;
-  --indigo-400: #a5f3fc;
-  --indigo-600: #6366f1;
-
-  --emerald-50: #ecfdf5;
-  --emerald-400: #10b981;
-  --emerald-600: #059669;
-
-  --slate-50: #f8f9fa;
-  --slate-100: #f1f5f9;
-  --slate-200: #e2e8f0;
-  --slate-300: #cbd5e1;
-  --slate-400: #94a3b8;
-  --slate-500: #64748b;
-  --slate-600: #475569;
-  --slate-700: #1e293b;
-  --slate-800: #0f172a;
-  --slate-900: #020617;
-  --slate-950: #0a0a0a;
-
-  --background-start: #f8f9fa;
-  --background-end: #e2e8f0;
-  --gradient-primary: from-cyan-500 to-indigo-600;
-  --gradient-secondary: from-sky-400 to-indigo-600;
-  --gradient-success: from-emerald-500 to-emerald-400;
-  --gradient-card: from-slate-50 to-slate-100;
-  --gradient-dark-card: from-slate-900 to-slate-950;
-}
-
-/* Enhanced focus styles */
 *:focus-visible {
-  outline: 2px solid var(--cyan-400);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
-  transition: outline-color 0.2s ease;
 }
 
-/* Selection styles */
 ::selection {
-  background: var(--cyan-500);
-  color: var(--background);
-  transition: background-color 0.2s ease;
+  background: rgba(34, 211, 238, 0.28);
+  color: inherit;
 }
 
-::-moz-selection {
-  background: var(--cyan-500);
-  color: var(--background);
-}
-
-/* Subtle button hover ripple effect */
-.button-ripple {
-  position: relative;
-  overflow: hidden;
-}
-
-.button-ripple::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, var(--cyan-300) 10%, transparent 10.01%);
-  background-size: 0 0;
-  transition: background-size 0.3s ease;
-}
-
-.button-ripple:active::after {
-  background-size: 200% 200%;
-}
-
-/* Hover lift effect */
-.hover-lift {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+.bg-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
 }

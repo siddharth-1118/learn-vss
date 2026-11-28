@@ -11,9 +11,10 @@ export function JsonLd() {
     alternateName: VSS_CREATOR.handle,
     jobTitle: VSS_CREATOR.role,
     description: VSS_CREATOR.bio,
-    url: 'https://vss-lang.org/creator',
+    url: 'https://learn-vss.vercel.app/creator',
     sameAs: [
       VSS_CREATOR.githubUrl,
+      VSS_CREATOR.repoUrl,
       VSS_CREATOR.linkedinUrl,
       VSS_CREATOR.vscodeExtUrl,
     ],
@@ -30,11 +31,12 @@ export function JsonLd() {
     author: {
       '@type': 'Person',
       name: VSS_CREATOR.name,
-      url: 'https://vss-lang.org/creator',
+      url: 'https://learn-vss.vercel.app/creator',
     },
-    description: 'Lightweight, readable, general-purpose programming language compiled in pure C with ARC memory management and native OS worker-thread concurrency.',
-    url: 'https://vss-lang.org',
-    downloadUrl: 'https://vss-lang.org/install',
+    description:
+      'High-performance C11 compiler & bytecode VM programming language with English-like syntax, ARC memory management, comprehensions, DataFrames, Autograd, and OS worker threads.',
+    url: 'https://learn-vss.vercel.app',
+    downloadUrl: 'https://learn-vss.vercel.app/install',
     license: 'https://opensource.org/licenses/MIT',
   };
 
@@ -42,8 +44,9 @@ export function JsonLd() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'VSS Programming Language',
-    url: 'https://vss-lang.org',
-    description: 'Official documentation and website platform for VSS Programming Language created by Vooka Sai Siddharth.',
+    url: 'https://learn-vss.vercel.app',
+    description:
+      'Official documentation, interactive playground, and academy for VSS Programming Language created by Vooka Sai Siddharth.',
     publisher: {
       '@type': 'Person',
       name: VSS_CREATOR.name,

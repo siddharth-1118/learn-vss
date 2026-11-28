@@ -1,7 +1,27 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { CheckCircle2, Circle, Award, Sparkles } from "lucide-react";
+import React, { useSyncExternalStore } from "react";
+import { CheckCircle2, Circle, Award } from "lucide-react";
+
+const STORAGE_KEY = "vss_completed_lessons";
+const PROGRESS_EVENT = "vss-progress-updated";
+
+function subscribeProgress(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(PROGRESS_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(PROGRESS_EVENT, callback);
+  };
+}
+
+function getCompletedRaw(): string {
+  try {
+    return localStorage.getItem(STORAGE_KEY) || "[]";
+  } catch {
+    return "[]";
+  }
+}
 
 interface ProgressTrackerProps {
   lessonSlug?: string;
@@ -10,29 +30,23 @@ interface ProgressTrackerProps {
 }
 
 export function ProgressTracker({ lessonSlug }: ProgressTrackerProps) {
-  const [completed, setCompleted] = useState<string[]>([]);
-
-  useEffect(() => {
+  const completedRaw = useSyncExternalStore(subscribeProgress, getCompletedRaw, () => "[]");
+  const completed: string[] = (() => {
     try {
-      const saved = localStorage.getItem("vss_completed_lessons");
-      if (saved) {
-        setCompleted(JSON.parse(saved));
-      }
+      const parsed = JSON.parse(completedRaw);
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
-      // localStorage fallback
+      return [];
     }
-  }, []);
+  })();
 
   const toggleLesson = (slug: string) => {
-    let updated: string[];
-    if (completed.includes(slug)) {
-      updated = completed.filter((s) => s !== slug);
-    } else {
-      updated = [...completed, slug];
-    }
-    setCompleted(updated);
+    const updated = completed.includes(slug)
+      ? completed.filter((s) => s !== slug)
+      : [...completed, slug];
     try {
-      localStorage.setItem("vss_completed_lessons", JSON.stringify(updated));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      window.dispatchEvent(new Event(PROGRESS_EVENT));
     } catch {
       // localStorage fallback
     }
@@ -41,24 +55,25 @@ export function ProgressTracker({ lessonSlug }: ProgressTrackerProps) {
   const isCompleted = lessonSlug ? completed.includes(lessonSlug) : false;
 
   return (
-    <div className="space-y-4 font-sans">
+    <div className="font-sans">
       {lessonSlug && (
         <button
+          type="button"
           onClick={() => toggleLesson(lessonSlug)}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-md ${
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm ${
             isCompleted
-              ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30"
-              : "bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"
+              ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 hover:bg-emerald-500/25"
+              : "bg-card hover:bg-muted text-foreground border border-border"
           }`}
         >
           {isCompleted ? (
             <>
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              <span>Lesson Completed ✓</span>
+              <span>Lesson Completed</span>
             </>
           ) : (
             <>
-              <Circle className="w-4 h-4 text-slate-400" />
+              <Circle className="w-4 h-4 text-muted-foreground" />
               <span>Mark Lesson as Completed</span>
             </>
           )}
@@ -77,46 +92,45 @@ export function CourseProgressBar({
   completedCount?: number;
   label?: string;
 }) {
-  const [completed, setCompleted] = useState<number>(completedCount);
-
-  useEffect(() => {
+  const completedRaw = useSyncExternalStore(subscribeProgress, getCompletedRaw, () => "[]");
+  const completed = (() => {
     try {
-      const saved = localStorage.getItem("vss_completed_lessons");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        setCompleted(parsed.length);
-      }
+      const parsed = JSON.parse(completedRaw);
+      return Array.isArray(parsed) ? parsed.length : completedCount;
     } catch {
-      // fallback
+      return completedCount;
     }
-  }, []);
+  })();
 
   const percentage = Math.min(100, Math.round((completed / total) * 100));
 
-  // ASCII bar representation (e.g. ████░░░░░░)
-  const blocksCount = 10;
-  const filledBlocks = Math.round((percentage / 100) * blocksCount);
-  const asciiBar = "█".repeat(filledBlocks) + "░".repeat(blocksCount - filledBlocks);
-
   return (
-    <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3 font-sans shadow-lg">
-      <div className="flex justify-between items-center text-xs">
-        <span className="font-mono text-cyan-400 font-bold uppercase tracking-wider">{label}</span>
-        <span className="font-mono text-slate-300 font-semibold">{percentage}% ({completed}/{total} lessons)</span>
+    <div className="bg-card border border-border rounded-2xl p-6 space-y-3 font-sans shadow-sm">
+      <div className="flex flex-wrap justify-between items-center gap-2 text-xs">
+        <span className="font-mono text-cyan-600 dark:text-cyan-400 font-bold uppercase tracking-wider">
+          {label}
+        </span>
+        <span className="font-mono text-foreground font-semibold">
+          {percentage}% ({completed}/{total} lessons completed)
+        </span>
       </div>
 
-      <div className="w-full bg-slate-950 h-3 rounded-full overflow-hidden border border-slate-800 p-0.5">
+      <div className="w-full bg-muted h-2.5 rounded-full overflow-hidden border border-border">
         <div
           className="bg-gradient-to-r from-cyan-500 via-sky-400 to-indigo-500 h-full rounded-full transition-all duration-500"
           style={{ width: `${percentage}%` }}
         />
       </div>
 
-      <div className="flex justify-between items-center text-[11px] text-slate-400 font-mono">
-        <span>Progression: <code className="text-cyan-300 font-bold">{asciiBar}</code></span>
+      <div className="flex justify-between items-center text-xs text-muted-foreground">
+        <span>
+          {completed === 0
+            ? "Start with Lesson 1 to track your progress locally in your browser."
+            : `${total - completed} lessons remaining in the curriculum.`}
+        </span>
         {percentage === 100 && (
-          <span className="text-emerald-400 font-bold flex items-center gap-1">
-            <Award className="w-3.5 h-3.5" /> VSS Master Achieved!
+          <span className="text-emerald-500 dark:text-emerald-400 font-bold flex items-center gap-1">
+            <Award className="w-3.5 h-3.5" /> VSS Master Achieved
           </span>
         )}
       </div>

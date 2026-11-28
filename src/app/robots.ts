@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://vss-lang.org/sitemap.xml',
+    sitemap: 'https://learn-vss.vercel.app/sitemap.xml',
   };
 }

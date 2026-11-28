@@ -95,7 +95,7 @@ export default function CreatorPage() {
               </h3>
               <p className="text-xs font-mono text-cyan-400 mt-0.5">@siddharth-1118</p>
               <p className="text-slate-400 text-xs mt-2 leading-relaxed">
-                Explore Vooka Sai Siddharth's public open-source code repositories, contributions, and developer projects.
+                Explore Vooka Sai Siddharth&apos;s public open-source code repositories, contributions, and developer projects.
               </p>
             </div>
           </a>

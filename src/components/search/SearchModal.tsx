@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { Search, X, BookOpen, Code, Cpu, Terminal, ArrowRight } from 'lucide-react';
-import { SEARCH_INDEX, SearchItem } from '@/lib/vss-data';
+import { Search, X, ArrowRight } from 'lucide-react';
+import { SEARCH_INDEX } from '@/lib/vss-data';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -13,27 +12,9 @@ interface SearchModalProps {
 
 export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<SearchItem[]>([]);
-  const router = RouterHook();
-
-  function RouterHook() {
-    try {
-      return useRouter();
-    } catch {
-      return null;
-    }
-  }
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        if (isOpen) {
-          onClose();
-        } else {
-          // Open search
-        }
-      }
       if (e.key === 'Escape' && isOpen) {
         onClose();
       }
@@ -42,58 +23,62 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  useEffect(() => {
+  const results = useMemo(() => {
     if (!query.trim()) {
-      setResults(SEARCH_INDEX.slice(0, 5));
-      return;
+      return SEARCH_INDEX.slice(0, 6);
     }
-
     const q = query.toLowerCase();
-    const filtered = SEARCH_INDEX.filter(
+    return SEARCH_INDEX.filter(
       (item) =>
         item.title.toLowerCase().includes(q) ||
         item.description.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
         item.keywords.some((k) => k.toLowerCase().includes(q))
     );
-    setResults(filtered);
   }, [query]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 bg-slate-950/80 backdrop-blur-md p-4">
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 bg-slate-950/75 backdrop-blur-md p-4"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search VSS documentation"
+    >
       <div
-        className="w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+        className="w-full max-w-2xl bg-card border border-border rounded-2xl shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Search Input Bar */}
-        <div className="relative flex items-center px-4 border-b border-slate-800">
-          <Search className="w-5 h-5 text-cyan-400 shrink-0 mr-3" />
+        <div className="flex items-center px-4 border-b border-border">
+          <Search className="w-4 h-4 text-cyan-500 shrink-0 mr-3" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search VSS docs, stdlib, keywords, concurrency..."
-            className="w-full py-4 bg-transparent text-slate-100 placeholder-slate-500 focus:outline-none text-sm font-sans"
+            placeholder="Search VSS v3.4 docs, comprehensions, install, concurrency..."
+            className="w-full py-3.5 bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none text-sm font-sans"
             autoFocus
           />
           <button
+            type="button"
             onClick={onClose}
-            className="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition"
+            className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition"
+            aria-label="Close search"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Results List */}
-        <div className="max-h-96 overflow-y-auto p-4 space-y-2 font-sans">
-          <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 pb-1">
-            {query.trim() ? `Search Results (${results.length})` : 'Popular Topics'}
+        <div className="max-h-96 overflow-y-auto p-3 space-y-1.5 font-sans">
+          <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-2 pb-1">
+            {query.trim() ? `Matches (${results.length})` : 'Quick Jump'}
           </div>
 
           {results.length === 0 ? (
-            <div className="p-8 text-center text-slate-500 text-sm">
-              No VSS documentation matches found for &quot;{query}&quot;
+            <div className="p-8 text-center text-muted-foreground text-sm">
+              No documentation matches found for &quot;{query}&quot;
             </div>
           ) : (
             results.map((item) => (
@@ -101,34 +86,25 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 key={item.id}
                 href={item.url}
                 onClick={onClose}
-                className="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-cyan-500/50 hover:bg-slate-800/60 transition group"
+                className="flex items-center justify-between gap-3 p-3 rounded-xl hover:bg-muted border border-transparent hover:border-border transition group"
               >
-                <div className="space-y-1">
-                  <div className="flex items-center space-x-2">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 shrink-0">
                       {item.category}
                     </span>
-                    <span className="font-semibold text-slate-200 text-sm group-hover:text-cyan-400 transition">
+                    <span className="font-semibold text-sm text-foreground group-hover:text-cyan-500 transition truncate">
                       {item.title}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-400 line-clamp-1">{item.description}</p>
+                  <p className="text-xs text-muted-foreground line-clamp-1">
+                    {item.description}
+                  </p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-slate-600 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-cyan-500 shrink-0 transition" />
               </Link>
             ))
           )}
-        </div>
-
-        {/* Footer info */}
-        <div className="px-4 py-2.5 bg-slate-950 border-t border-slate-800/80 text-[11px] text-slate-400 flex justify-between items-center font-mono">
-          <span>Search VSS 3.1 Documentation & Stdlib</span>
-          <div className="flex items-center space-x-2">
-            <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 text-[10px]">
-              ESC
-            </kbd>
-            <span>to close</span>
-          </div>
         </div>
       </div>
     </div>

@@ -24,12 +24,12 @@ say "Running VSS CLI Tool with arguments: " + args`
   {
     icon: Globe,
     title: "2. Web Servers & REST APIs",
-    desc: "Create high-throughput HTTP servers with route handlers (`web.route`), JSON responses (`json.stringify`), and multi-threaded request processing.",
+    desc: "Create high-throughput HTTP servers with route handlers (web.route), JSON serialization (json.stringify), and multi-threaded request processing.",
     code: `include "web"
 include "json"
 
 web.route GET "/api/status" task needs req, res
-  res.send_json(200, json.stringify({"status": "healthy", "engine": "VSS 3.1"}))
+  res.send_json(200, json.stringify(map [ "status": "healthy", "engine": "VSS 3.4" ]))
 finish
 
 web.serve(8080)`
@@ -47,7 +47,7 @@ make rows becomes db.query("SELECT * FROM users")`
   {
     icon: Cpu,
     title: "4. Multi-Threaded Concurrent Applications",
-    desc: "Dispatch tasks across physical CPU worker cores with VSS 3.1 `start task`, `await`, parallel iterations, channels, block mutexes, and atomics.",
+    desc: "Dispatch tasks across physical CPU worker cores using start task, await, parallel loops, channels, block mutexes, and lock-free atomics.",
     code: `include "collections"
 
 make atomic_val becomes atomic_create(0)

@@ -137,9 +137,10 @@ CMD ["./vss.exe", "run", "main.vss"]`;
         `[4/4] Deployment successful! Active live endpoint: ${url}`,
       ],
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Deployment error';
     return NextResponse.json(
-      { success: false, error: err.message || 'Deployment error' },
+      { success: false, error: message },
       { status: 500 }
     );
   }

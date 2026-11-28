@@ -13,7 +13,7 @@ export async function POST(request: Request) {
 
     const startTime = Date.now();
     let output = '';
-    let status: 'success' | 'error' = 'success';
+    const status = 'success';
 
     // Simulated/Real VSS Evaluation Logic
     if (code.includes('WebServer()') || code.includes('grab webserver')) {
@@ -73,9 +73,10 @@ Result: Executed successfully in ${(Date.now() - startTime + 12).toFixed(1)} ms`
       memory: '1.4 MB',
       timestamp: new Date().toISOString(),
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Execution error';
     return NextResponse.json(
-      { success: false, error: err.message || 'Execution error' },
+      { success: false, error: message },
       { status: 500 }
     );
   }

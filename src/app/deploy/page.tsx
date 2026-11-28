@@ -49,7 +49,7 @@ interface AppDeployment {
   nginxConfig: string;
 }
 
-const TEMPLATES: Record<string, { name: string; desc: string; icon: any; code: string }> = {
+const TEMPLATES: Record<string, { name: string; desc: string; icon: React.ComponentType<{ className?: string }>; code: string }> = {
   webserver: {
     name: 'FastAPI / WebServer App',
     desc: 'HTTP REST API with JSON & HTML response handlers',
@@ -154,11 +154,6 @@ export default function DeployPage() {
   // Interactive Sandbox Modal state
   const [sandboxModalApp, setSandboxModalApp] = useState<AppDeployment | null>(null);
 
-  // Load active deployments on mount
-  useEffect(() => {
-    fetchApps();
-  }, []);
-
   const fetchApps = async () => {
     try {
       const res = await fetch('/api/deploy');
@@ -170,6 +165,24 @@ export default function DeployPage() {
       console.error('Failed to fetch deployed apps', e);
     }
   };
+
+  // Load active deployments on mount
+  useEffect(() => {
+    let active = true;
+    fetch('/api/deploy')
+      .then((res) => res.json())
+      .then((data) => {
+        if (active && data.success && data.apps) {
+          setActiveDeployments(data.apps);
+        }
+      })
+      .catch((e) => {
+        console.error('Failed to fetch deployed apps', e);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleTemplateSelect = (key: string) => {
     setSelectedTemplate(key);
@@ -196,8 +209,9 @@ export default function DeployPage() {
       } else {
         setConsoleOutput(`Runtime Error:\n${data.error}`);
       }
-    } catch (err: any) {
-      setConsoleOutput(`Execution Error: ${err.message}`);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      setConsoleOutput(`Execution Error: ${msg}`);
     } finally {
       setIsRunning(false);
     }
@@ -251,8 +265,9 @@ export default function DeployPage() {
         }
         setIsDeploying(false);
       }, 2400);
-    } catch (err: any) {
-      setDeployLogs((prev) => [...prev, `[ERROR] ${err.message}`]);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      setDeployLogs((prev) => [...prev, `[ERROR] ${msg}`]);
       setIsDeploying(false);
     }
   };
@@ -442,7 +457,7 @@ Date: ${new Date().toUTCString()}
                   {activeTab === 'deploy-logs' && (
                     <div className="space-y-1">
                       {deployLogs.length === 0 ? (
-                        <span className="text-slate-500">// No active deployment in progress. Click "Deploy Application" to launch.</span>
+                        <span className="text-slate-500">{'// No active deployment in progress. Click "Deploy Application" to launch.'}</span>
                       ) : (
                         deployLogs.map((log, i) => (
                           <div key={i} className="text-emerald-400 flex items-center gap-2 font-mono">

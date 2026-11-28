@@ -48,7 +48,7 @@ export default function GettingStartedPage() {
       <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 md:p-8 space-y-4">
         <div className="flex items-center gap-3 text-cyan-400 font-bold text-xl">
           <div className="w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-sm font-mono">2</div>
-          Step 2: Write "Hello, World!"
+          Step 2: Write &quot;Hello, World!&quot;
         </div>
         <p className="text-slate-300 text-sm">
           Create a file named <code className="text-cyan-300 font-mono">hello.vss</code> using your favorite code editor:

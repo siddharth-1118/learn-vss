@@ -1,89 +1,123 @@
 import React from "react";
 import Link from "next/link";
-import { BookOpen, Zap, Layers, Code2, Terminal, ArrowRight, Cpu } from "lucide-react";
-import { VSS_VERSIONS, VSS_CREATOR } from "@/lib/vss-data";
+import { BookOpen, Zap, Code2, Terminal, ArrowRight, Cpu, Layers } from "lucide-react";
+import { VSS_CREATOR } from "@/lib/vss-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = {
-  title: "VSS Documentation Portal — Versions, Specs & Architecture",
-  description: "Official documentation hub for VSS (Very Simple Syntax) language created by Vooka Sai Siddharth. Guides for VSS 3.1, VSS 3.0, Standard Library, and VM architecture.",
+  title: "VSS Documentation Hub — v3.4 Specs, Grammar & Architecture",
+  description:
+    "Official documentation hub for VSS (Very Simple Syntax) created by Vooka Sai Siddharth. Guides for VSS 3.4, Concurrency, Grammar Spec, Python Parity, and Installation.",
 };
 
 export default function DocsPortalPage() {
   return (
-    <div className="container mx-auto px-4 py-12 max-w-6xl space-y-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 font-sans">
       <JsonLd />
 
       {/* Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 text-xs font-semibold rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30">
           <BookOpen className="w-3.5 h-3.5" /> Documentation Hub
         </div>
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-100">
-          VSS Documentation & Guides
+        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-foreground">
+          VSS Documentation &amp; Guides
         </h1>
-        <p className="text-slate-400 text-lg leading-relaxed">
-          Comprehensive technical documentation, version release specs, standard library references, and compiler architecture guides for VSS, designed by{" "}
-          <strong className="text-cyan-400">{VSS_CREATOR.name}</strong>.
+        <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
+          Technical documentation, release specifications, standard library guides, and compiler architecture references for VSS by{' '}
+          <Link href="/creator" className="text-cyan-600 dark:text-cyan-400 font-semibold hover:underline">
+            {VSS_CREATOR.name}
+          </Link>.
         </p>
       </div>
 
       {/* Primary Version Specs */}
       <div className="space-y-6">
-        <h2 className="text-2xl font-bold text-slate-100">Language Versions</h2>
+        <h2 className="text-2xl font-bold text-foreground">Language Releases &amp; Core Specs</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* VSS 3.1 Featured Card */}
-          <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/40 border-2 border-cyan-500/40 rounded-2xl p-8 space-y-6 relative overflow-hidden shadow-2xl">
-            <div className="flex justify-between items-start">
-              <div>
-                <span className="px-3 py-1 text-xs font-bold rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
-                  LATEST RELEASE
-                </span>
-                <h3 className="text-2xl font-extrabold text-slate-100 mt-3">VSS 3.1.0 Specs</h3>
-                <p className="text-xs text-slate-400 font-mono mt-1">Concurrency & Worker-Thread Engine</p>
-              </div>
-              <Zap className="w-8 h-8 text-cyan-400" />
-            </div>
-
-            <p className="text-slate-300 text-sm leading-relaxed">
-              Native OS thread pool dispatching, <code className="text-cyan-300 font-mono">start task</code>, <code className="text-cyan-300 font-mono">await</code>, thread-safe channels, mutexes, atomics, and parallel iterations.
-            </p>
-
-            <Link
-              href="/docs/v3-1"
-              className="inline-flex items-center justify-center w-full px-4 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-cyan-500/20"
-            >
-              Read VSS 3.1 Concurrency Specs <ArrowRight className="w-4 h-4 ml-2" />
-            </Link>
-          </div>
-
-          {/* VSS 3.0 Card */}
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-8 space-y-6 flex flex-col justify-between">
+          {/* VSS 3.4 Latest */}
+          <div className="bg-card border-2 border-cyan-500/40 rounded-3xl p-8 space-y-5 shadow-lg flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="flex justify-between items-start">
+              <div className="flex justify-between items-start gap-4">
                 <div>
-                  <span className="px-3 py-1 text-xs font-bold rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                    STABLE RELEASE
+                  <span className="px-3 py-1 text-xs font-bold rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30">
+                    LATEST • v3.4.0
                   </span>
-                  <h3 className="text-2xl font-extrabold text-slate-100 mt-3">VSS 3.0.0 Specs</h3>
-                  <p className="text-xs text-slate-400 font-mono mt-1">General-Purpose Language Core</p>
+                  <h3 className="text-2xl font-extrabold text-foreground mt-3">VSS 3.4.0 Python Parity &amp; AI</h3>
+                  <p className="text-xs text-muted-foreground font-mono mt-1">
+                    Comprehensions, Membership, DataFrames &amp; Autograd
+                  </p>
                 </div>
-                <Cpu className="w-8 h-8 text-emerald-400" />
+                <Layers className="w-8 h-8 text-cyan-500 shrink-0" />
               </div>
 
-              <p className="text-slate-300 text-sm leading-relaxed">
-                General-purpose capabilities: 35 standard modules, native SQLite, web server, REST API, GUI webview, and interactive input.
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                Adds list and map comprehensions, <code className="font-mono text-cyan-600 dark:text-cyan-300">in</code> / <code className="font-mono text-cyan-600 dark:text-cyan-300">not in</code> membership operators, indexed item assignment, tabular DataFrames, reverse-mode Autograd, vector embeddings, and cryptographic lockfiles.
               </p>
             </div>
 
             <Link
-              href="/docs/v3"
-              className="inline-flex items-center justify-center w-full px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-sm transition-colors"
+              href="/capabilities"
+              className="inline-flex items-center justify-center w-full px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:from-cyan-400 hover:to-sky-300 text-slate-950 font-bold text-sm transition"
             >
-              Read VSS 3.0 General Specs <ArrowRight className="w-4 h-4 ml-2" />
+              Explore VSS 3.4 Capabilities <ArrowRight className="w-4 h-4 ml-2" />
+            </Link>
+          </div>
+
+          {/* VSS 3.1 Concurrency */}
+          <div className="bg-card border border-border rounded-3xl p-8 space-y-5 shadow-lg flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="flex justify-between items-start gap-4">
+                <div>
+                  <span className="px-3 py-1 text-xs font-bold rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">
+                    STABLE ENGINE
+                  </span>
+                  <h3 className="text-2xl font-extrabold text-foreground mt-3">Concurrency &amp; Worker Threads</h3>
+                  <p className="text-xs text-muted-foreground font-mono mt-1">OS Thread Pools, Channels &amp; Atomics</p>
+                </div>
+                <Zap className="w-8 h-8 text-emerald-500 shrink-0" />
+              </div>
+
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                Native OS thread pool dispatching, <code className="font-mono text-cyan-600 dark:text-cyan-300">start task</code>, <code className="font-mono text-cyan-600 dark:text-cyan-300">await</code>, thread-safe channels, mutexes, lock-free atomics, and parallel iteration.
+              </p>
+            </div>
+
+            <Link
+              href="/docs/v3-1"
+              className="inline-flex items-center justify-center w-full px-4 py-3 rounded-xl bg-muted hover:bg-border text-foreground font-bold text-sm transition"
+            >
+              Read Concurrency Specs <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
           </div>
         </div>
+      </div>
+
+      {/* Quick Reference Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <Link href="/getting-started" className="p-6 rounded-2xl bg-card border border-border hover:border-cyan-500/50 transition space-y-2">
+          <Terminal className="w-5 h-5 text-cyan-500" />
+          <h3 className="font-bold text-foreground">Getting Started</h3>
+          <p className="text-xs text-muted-foreground">Write and run your first script in 5 minutes.</p>
+        </Link>
+
+        <Link href="/install" className="p-6 rounded-2xl bg-card border border-border hover:border-cyan-500/50 transition space-y-2">
+          <Cpu className="w-5 h-5 text-emerald-500" />
+          <h3 className="font-bold text-foreground">Installation</h3>
+          <p className="text-xs text-muted-foreground">WinGet, release binaries, or C11 source builds.</p>
+        </Link>
+
+        <Link href="/language" className="p-6 rounded-2xl bg-card border border-border hover:border-cyan-500/50 transition space-y-2">
+          <Code2 className="w-5 h-5 text-indigo-400" />
+          <h3 className="font-bold text-foreground">Grammar Manual</h3>
+          <p className="text-xs text-muted-foreground">Formal grammar summary and core keywords.</p>
+        </Link>
+
+        <Link href="/cheatsheet" className="p-6 rounded-2xl bg-card border border-border hover:border-cyan-500/50 transition space-y-2">
+          <Zap className="w-5 h-5 text-amber-400" />
+          <h3 className="font-bold text-foreground">Syntax Cheat Sheet</h3>
+          <p className="text-xs text-muted-foreground">30-minute fast track for experienced devs.</p>
+        </Link>
       </div>
     </div>
   );
