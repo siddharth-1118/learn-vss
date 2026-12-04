@@ -2,13 +2,12 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Check, Copy, Cpu, Database, Globe, Layers, Play, Sparkles, Terminal } from "lucide-react";
+import { Box, Check, Code2, Copy, Cpu, Database, Globe, Play, Terminal } from "lucide-react";
 
 interface ShowcaseTab {
   id: string;
   label: string;
   filename: string;
-  badge: string;
   icon: React.ComponentType<{ className?: string }>;
   code: string;
   output: string;
@@ -17,10 +16,9 @@ interface ShowcaseTab {
 const SHOWCASE_TABS: ShowcaseTab[] = [
   {
     id: "comprehensions",
-    label: "v3.4 Comprehensions",
+    label: "Comprehensions",
     filename: "comprehensions.vss",
-    badge: "VSS 3.4 Syntax",
-    icon: Sparkles,
+    icon: Code2,
     code: `note Filter & transform collections in plain English
 make scores becomes [ 65, 88, 92, 74, 99 ]
 make honors becomes [ s * 1.05 each s in scores when s at_least 85 ]
@@ -36,9 +34,8 @@ Top entry: 92.4`,
   },
   {
     id: "concurrency",
-    label: "OS Worker Threads",
+    label: "Concurrency",
     filename: "parallel_workers.vss",
-    badge: "Concurrency",
     icon: Cpu,
     code: `note Dispatch parallel tasks across native OS threads
 make counter becomes atomic_create(0)
@@ -60,9 +57,8 @@ Atomic total: 46`,
   },
   {
     id: "data-ai",
-    label: "DataFrames & AI",
+    label: "Data & AI",
     filename: "analytics.vss",
-    badge: "Data Science",
     icon: Database,
     code: `note Tabular DataFrames + Autograd differentiation
 grab dataframe
@@ -83,9 +79,8 @@ dy/dx at x=3: 7.0`,
   },
   {
     id: "web-sql",
-    label: "Web Server & SQL",
+    label: "Web & SQL",
     filename: "api_service.vss",
-    badge: "Zero-Dep Backend",
     icon: Globe,
     code: `note Built-in HTTP server + native SQLite 3 storage
 grab webserver
@@ -102,15 +97,35 @@ task health
 finish
 
 server.get("/api/health", health)
-say "Listening cleanly on http://localhost:8080"`,
+say "Listening on http://localhost:8080"`,
     output: `[VSS Bytecode] Route registered: GET /api/health
-Listening cleanly on http://localhost:8080`,
+Listening on http://localhost:8080`,
+  },
+  {
+    id: "prism-3d",
+    label: "Prism 3D",
+    filename: "prism_render.vss",
+    icon: Box,
+    code: `note Pure-VSS 3D renderer, Z-buffer, VFX & MP4 export
+grab "packages/prism"
+
+make ren becomes prism.Renderer3D(96, 64, 75)
+make torus becomes prism.mesh_torus(1.25, 0.42, 12, 8)
+ren.clear_depth()
+ren.render_mesh_lit(torus, 0, 0, 4.8, 0.5, 0.9, 0.2, [0, 0, 0], [0, 0, 0], [0.5, 0.9, -1.0], 24, 0.75)
+prism.fx_bloom(ren.fb, 195, 0.28)
+prism.encode_mp4([ren.fb], 12, "render.mp4")`,
+    output: `Rendered 96x64 lit 3D frame -> render.mp4`,
   },
 ];
 
 const INSTALL_COMMANDS = [
-  { id: "windows", label: "Windows (WinGet)", cmd: "winget install VSS.VSS" },
-  { id: "unix", label: "Linux / macOS", cmd: "git clone https://github.com/siddharth-1118/vss-language.git && cd vss-language/vss && make VERSION=3.4.0 BUILD_TYPE=Release" },
+  { id: "windows", label: "WinGet", cmd: "winget install VSS.VSS" },
+  {
+    id: "unix",
+    label: "Linux / macOS",
+    cmd: "git clone https://github.com/siddharth-1118/vss-language.git && cd vss-language/vss && make",
+  },
 ];
 
 export function HeroCodeShowcase() {
@@ -118,7 +133,7 @@ export function HeroCodeShowcase() {
   const [installOs, setInstallOs] = useState<string>("windows");
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedInstall, setCopiedInstall] = useState(false);
-  const [simulatedRunCount, setSimulatedRunCount] = useState(0);
+  const [showOutput, setShowOutput] = useState(true);
 
   const activeTab = SHOWCASE_TABS.find((t) => t.id === activeTabId) || SHOWCASE_TABS[0];
   const activeInstall = INSTALL_COMMANDS.find((c) => c.id === installOs) || INSTALL_COMMANDS[0];
@@ -135,155 +150,151 @@ export function HeroCodeShowcase() {
     setTimeout(() => setCopiedInstall(false), 1800);
   };
 
+  const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    if (e.key === "ArrowRight") {
+      const next = SHOWCASE_TABS[(idx + 1) % SHOWCASE_TABS.length];
+      setActiveTabId(next.id);
+    } else if (e.key === "ArrowLeft") {
+      const prev = SHOWCASE_TABS[(idx - 1 + SHOWCASE_TABS.length) % SHOWCASE_TABS.length];
+      setActiveTabId(prev.id);
+    }
+  };
+
   return (
-    <div className="space-y-4">
-      {/* Interactive Tabbed Code Terminal */}
-      <div className="rounded-3xl border border-slate-800 bg-[#080d1a] text-slate-100 shadow-2xl shadow-cyan-950/30 overflow-hidden">
-        {/* Top Bar with Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-[#0c1324] border-b border-slate-800">
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            {SHOWCASE_TABS.map((tab) => {
+    <div className="space-y-3">
+      {/* Workbench Window */}
+      <div className="rounded-xl border border-border bg-[#19191b] text-[#ededed] overflow-hidden">
+        {/* Tab Bar */}
+        <div
+          className="flex items-center justify-between gap-2 px-3 py-2 bg-[#0f0f10] border-b border-white/[0.08]"
+          role="tablist"
+          aria-label="VSS code examples"
+        >
+          <div className="flex items-center gap-1 overflow-x-auto">
+            {SHOWCASE_TABS.map((tab, idx) => {
               const Icon = tab.icon;
               const isActive = tab.id === activeTabId;
               return (
                 <button
                   key={tab.id}
                   type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => {
                     setActiveTabId(tab.id);
-                    setSimulatedRunCount(0);
+                    setShowOutput(true);
                   }}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition whitespace-nowrap ${
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
                     isActive
-                      ? "bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 shadow-sm"
-                      : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 border border-transparent"
+                      ? "bg-[#232325] text-[#ededed] border border-white/[0.08]"
+                      : "text-[#85858b] hover:text-[#ededed] border border-transparent"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className="w-3.5 h-3.5 stroke-[1.5]" />
                   <span>{tab.label}</span>
                 </button>
               );
             })}
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="hidden sm:inline-flex px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-              {activeTab.badge}
-            </span>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setShowOutput((v) => !v)}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#232325] hover:bg-[#2c2c30] text-[#ededed] text-xs transition-colors"
+            >
+              <Play className="w-3 h-3 stroke-[1.5] text-[#e5a045]" />
+              <span>{showOutput ? "Hide" : "Run"}</span>
+            </button>
             <button
               type="button"
               onClick={copyCode}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs transition"
-              title="Copy snippet"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#232325] hover:bg-[#2c2c30] text-[#a1a1a6] hover:text-[#ededed] text-xs transition-colors"
+              aria-label="Copy source code"
             >
-              {copiedCode ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copiedCode ? "Copied" : "Copy"}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setSimulatedRunCount((c) => c + 1)}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition"
-            >
-              <Play className="w-3 h-3" />
-              <span>Run</span>
+              {copiedCode ? (
+                <>
+                  <Check className="w-3.5 h-3.5 stroke-[1.5] text-[#4cc38a]" />
+                  <span className="text-[#4cc38a]">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5 stroke-[1.5]" />
+                  <span>Copy</span>
+                </>
+              )}
             </button>
           </div>
         </div>
 
-        {/* Code + Output Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-800">
-          <div className="lg:col-span-8 p-4 sm:p-5 overflow-x-auto">
-            <div className="text-[11px] font-mono text-slate-500 mb-3 flex items-center justify-between">
-              <span>{activeTab.filename}</span>
-              <span>Bytecode VM</span>
-            </div>
-            <pre className="font-mono text-[13px] leading-6 whitespace-pre text-slate-100">
-              <code>
-                {activeTab.code.split("\n").map((line, i) => (
-                  <div key={i} className="flex">
-                    <span className="pr-4 w-8 text-right select-none text-slate-600 shrink-0">
-                      {i + 1}
-                    </span>
-                    <span className="flex-1">{line}</span>
-                  </div>
-                ))}
-              </code>
-            </pre>
-          </div>
-
-          <div className="lg:col-span-4 bg-[#050912] p-4 sm:p-5 flex flex-col justify-between gap-4">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between text-xs font-mono text-slate-400">
-                <span className="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
-                  <Terminal className="w-3.5 h-3.5" />
-                  <span>Terminal Output</span>
+        {/* Code Body */}
+        <div className="p-4 overflow-x-auto font-mono text-[13px] leading-relaxed bg-[#141415]">
+          <pre className="whitespace-pre text-[#ededed]">
+            {activeTab.code.split("\n").map((line, i) => (
+              <div key={i} className="flex">
+                <span className="select-none w-7 pr-3 text-right text-[#85858b] tabular-nums text-xs">
+                  {i + 1}
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                  {simulatedRunCount > 0 ? `Run #${simulatedRunCount} OK` : "Exit 0"}
+                <span className={line.trim().startsWith("note ") ? "text-[#85858b]" : "text-[#ededed]"}>
+                  {line}
                 </span>
               </div>
-              <pre className="font-mono text-xs leading-6 text-emerald-300 whitespace-pre-wrap bg-slate-900/60 border border-slate-800/80 rounded-xl p-3.5">
-                {activeTab.output}
-              </pre>
-            </div>
+            ))}
+          </pre>
+        </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-slate-800/80 text-xs">
-              <span className="text-slate-400">Want to edit &amp; test?</span>
-              <Link
-                href="/deploy"
-                className="inline-flex items-center gap-1 font-semibold text-cyan-400 hover:text-cyan-300 transition"
-              >
-                <Layers className="w-3.5 h-3.5" />
-                <span>Open Cloud Playground</span>
+        {/* Output Drawer */}
+        {showOutput && (
+          <div className="bg-[#0f0f10] border-t border-white/[0.08] px-4 py-3 font-mono text-xs">
+            <div className="flex items-center justify-between text-[#85858b] mb-1.5">
+              <span className="inline-flex items-center gap-1.5">
+                <Terminal className="w-3.5 h-3.5 stroke-[1.5] text-[#e5a045]" />
+                <span>vss run {activeTab.filename}</span>
+              </span>
+              <Link href="/deploy" className="text-[#e5a045] hover:underline">
+                Open playground
               </Link>
             </div>
+            <pre className="whitespace-pre-wrap text-[#4cc38a]">{activeTab.output}</pre>
           </div>
-        </div>
+        )}
       </div>
 
-      {/* Quick Install Bar */}
-      <div className="rounded-2xl border border-border bg-card p-3 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-sm">
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
-            Quick Install
-          </span>
-          <div className="inline-flex rounded-lg bg-muted p-0.5 border border-border">
-            {INSTALL_COMMANDS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setInstallOs(item.id)}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition ${
-                  installOs === item.id
-                    ? "bg-background text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+      {/* Compact Install Strip */}
+      <div className="rounded-lg border border-border bg-card px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1">
+          {INSTALL_COMMANDS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setInstallOs(item.id)}
+              className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+                installOs === item.id
+                  ? "bg-muted text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
 
-        <div className="flex items-center justify-between gap-2 min-w-0 flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2">
-          <code className="font-mono text-xs text-cyan-300 truncate">{activeInstall.cmd}</code>
+        <div className="flex items-center gap-2 min-w-0 flex-1 justify-end">
+          <code className="font-mono text-xs text-foreground truncate">{activeInstall.cmd}</code>
           <button
             type="button"
             onClick={copyInstall}
-            className="text-slate-400 hover:text-white transition shrink-0 p-1 rounded"
+            className="p-1.5 rounded bg-muted text-muted-foreground hover:text-foreground transition-colors shrink-0"
             aria-label="Copy install command"
-            title="Copy install command"
           >
-            {copiedInstall ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copiedInstall ? (
+              <Check className="w-3.5 h-3.5 stroke-[1.5] text-[#4cc38a]" />
+            ) : (
+              <Copy className="w-3.5 h-3.5 stroke-[1.5]" />
+            )}
           </button>
         </div>
-
-        <Link
-          href="/install"
-          className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline whitespace-nowrap shrink-0"
-        >
-          All platforms &rarr;
-        </Link>
       </div>
     </div>
   );

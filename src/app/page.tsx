@@ -7,185 +7,156 @@ import {
   Cpu,
   Database,
   Download,
-  ExternalLink,
   Globe,
   Layers,
-  Rocket,
   ShieldCheck,
-  Sparkles,
+  Terminal,
   Zap,
 } from 'lucide-react';
-import { GithubIcon } from '@/components/icons/GithubIcon';
 import { HeroCodeShowcase } from '@/components/home/HeroCodeShowcase';
+import { ArchitecturePipeline } from '@/components/home/ArchitecturePipeline';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { VSS_CREATOR } from '@/lib/vss-data';
 
 const ARCHITECTURE_PILLARS = [
   {
     icon: Cpu,
-    accent: 'text-cyan-500 bg-cyan-500/10 border-cyan-500/20',
-    title: 'Pure C11 Stack Bytecode VM',
-    desc: 'Compiled from clean C11 with a zero-dependency lexer, AST, semantic checker, bytecode compiler, and portable stack VM.',
+    title: 'Pure C11 stack bytecode VM',
+    desc: 'Compiled from C11 with a zero-dependency lexer, AST, semantic checker, bytecode compiler, and portable stack VM.',
   },
   {
     icon: ShieldCheck,
-    accent: 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20',
-    title: 'Deterministic ARC Memory',
-    desc: 'Automatic Reference Counting reclaims values immediately upon scope exit — no unpredictable stop-the-world GC pauses.',
+    title: 'Deterministic ARC + cycle GC',
+    desc: 'Reference counting reclaims values immediately upon scope exit, backed by a trial-decrement cycle collector.',
   },
   {
     icon: Zap,
-    accent: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
-    title: 'Native OS Worker Threads',
-    desc: 'Spawn concurrent background jobs with start task and await, iterate in parallel, and coordinate safely with channels and atomics.',
+    title: 'Async coroutines and OS threads',
+    desc: 'Run cooperative async_gather loops or spawn parallel background tasks across hardware cores with channels and atomics.',
   },
   {
-    icon: Sparkles,
-    accent: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
-    title: 'Comprehensions & Membership',
-    desc: 'Expressive v3.4 list and map comprehensions with optional when filters, intuitive in / not in checks, and indexed mutation.',
+    icon: Code2,
+    title: 'Comprehensions and slicing',
+    desc: 'Expressive v3.4 list and map comprehensions with when filters, portion/rear slicing, and typed rescue blocks.',
   },
   {
     icon: Layers,
-    accent: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
-    title: 'Python Parity Stdlib & AI',
-    desc: 'Includes tabular DataFrames, reverse-mode Autograd DAGs, statistical distributions, vector embeddings, and cryptographic lockfiles.',
+    title: 'Python parity stdlib and Prism 3D',
+    desc: 'Ships with DataFrames, Autograd, HTML DOM parsing, lockfile resolution, and the Prism 3D/VFX/MP4 media engine.',
   },
   {
     icon: Globe,
-    accent: 'text-rose-400 bg-rose-500/10 border-rose-500/20',
-    title: 'Built-In Web Server & SQLite',
-    desc: 'Ship REST APIs, HTML DOM parsers, SQLite 3 persistent apps, and native WebView desktop interfaces without external toolchains.',
+    title: 'Built-in web server, LSP, and SQLite',
+    desc: 'Build REST APIs, connect editors via vss lsp, and query embedded SQLite databases without external toolchains.',
   },
 ];
 
 export default function HomePage() {
   return (
-    <div className="space-y-24 pb-24">
+    <div className="pb-24">
       <JsonLd />
 
-      {/* Hero Section */}
-      <section className="relative pt-10 md:pt-16 pb-12 overflow-hidden bg-grid-surface border-b border-border/60">
-        <div
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[360px] bg-gradient-to-tr from-cyan-500/20 via-sky-500/10 to-indigo-500/20 blur-3xl pointer-events-none rounded-full"
-          aria-hidden="true"
-        />
+      {/* HERO: Asymmetric Workbench Split */}
+      <section className="border-b border-border bg-background">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-12 pb-16 lg:pt-20 lg:pb-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground tabular-nums">
+                <span className="text-[var(--accent)]">v3.4.0</span>
+                <span>·</span>
+                <span>C11 Stack VM</span>
+                <span>·</span>
+                <span>REPL &amp; LSP</span>
+                <span>·</span>
+                <span>MIT</span>
+              </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
-          <div className="text-center space-y-6 max-w-4xl mx-auto">
-            {/* Clickable Release Pill */}
-            <Link
-              href="/docs"
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-card border border-border hover:border-cyan-500/50 text-cyan-600 dark:text-cyan-300 text-xs font-mono font-semibold shadow-sm transition group"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-cyan-500" />
-              <span>VSS 3.4.0 Released — Comprehensions, DataFrames &amp; Worker Threads</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </Link>
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-medium tracking-[-0.03em] text-foreground leading-[1.06]">
+                The power of C with the simplicity of English
+              </h1>
 
-            {/* Primary Headline */}
-            <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight text-foreground leading-[1.08]">
-              The Power of C with the{' '}
-              <span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
-                Simplicity of English
-              </span>
-            </h1>
+              <p className="text-muted-foreground text-base sm:text-lg max-w-[34rem] leading-relaxed">
+                VSS (Very Simple Syntax) is a compiled, general-purpose language designed by{' '}
+                <Link href="/creator" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-[var(--accent)]">
+                  {VSS_CREATOR.name}
+                </Link>
+                . Write readable programs that run on a C11 stack VM with ARC memory, OS threads, and native C FFI.
+              </p>
 
-            <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-              VSS (Very Simple Syntax) is a compiled, general-purpose language designed by{' '}
-              <Link href="/creator" className="text-cyan-600 dark:text-cyan-300 font-semibold hover:underline">
-                {VSS_CREATOR.name}
-              </Link>
-              . Read like natural English; execute on a fast C11 stack VM with ARC memory and OS threads.
-            </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Link
+                  href="/learn"
+                  className="h-11 px-5 rounded-lg bg-foreground text-background hover:opacity-90 font-medium text-sm transition-opacity inline-flex items-center gap-2"
+                >
+                  <BookOpen className="w-4 h-4 stroke-[1.5]" />
+                  <span>Start learning VSS</span>
+                  <ArrowRight className="w-4 h-4 stroke-[1.5]" />
+                </Link>
 
-            {/* Hero CTA Row */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-              <Link
-                href="/learn"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:from-cyan-400 hover:to-sky-300 text-slate-950 font-bold text-sm transition shadow-lg shadow-cyan-500/20 inline-flex items-center justify-center gap-2"
-              >
-                <BookOpen className="w-4 h-4" />
-                <span>Start Learning VSS</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-
-              <Link
-                href="/deploy"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-card border border-border hover:border-cyan-500/50 text-foreground font-semibold text-sm transition inline-flex items-center justify-center gap-2"
-              >
-                <Rocket className="w-4 h-4 text-cyan-500" />
-                <span>Try Cloud Playground</span>
-              </Link>
-
-              <a
-                href={VSS_CREATOR.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-card border border-border hover:border-cyan-500/50 text-foreground font-semibold text-sm transition inline-flex items-center justify-center gap-2"
-              >
-                <GithubIcon className="w-4 h-4" />
-                <span>GitHub Source</span>
-                <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
-              </a>
+                <Link
+                  href="/deploy"
+                  className="h-11 px-5 rounded-lg bg-card border border-border hover:bg-muted text-foreground font-medium text-sm transition-colors inline-flex items-center gap-2"
+                >
+                  <Terminal className="w-4 h-4 stroke-[1.5] text-muted-foreground" />
+                  <span>Cloud playground</span>
+                </Link>
+              </div>
             </div>
-          </div>
 
-          {/* Interactive Code + Terminal + Install Switcher */}
-          <HeroCodeShowcase />
-
-          {/* Quick Spec Highlights Strip */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2">
-            <div className="rounded-2xl bg-card/80 border border-border px-4 py-3 text-center">
-              <div className="font-mono text-lg font-extrabold text-cyan-500">v3.4.0</div>
-              <div className="text-xs text-muted-foreground mt-0.5">Latest Release</div>
-            </div>
-            <div className="rounded-2xl bg-card/80 border border-border px-4 py-3 text-center">
-              <div className="font-mono text-lg font-extrabold text-emerald-500">ARC + C11</div>
-              <div className="text-xs text-muted-foreground mt-0.5">Deterministic Runtime</div>
-            </div>
-            <div className="rounded-2xl bg-card/80 border border-border px-4 py-3 text-center">
-              <div className="font-mono text-lg font-extrabold text-indigo-400">40+ Modules</div>
-              <div className="text-xs text-muted-foreground mt-0.5">Stdlib &amp; AI Packages</div>
-            </div>
-            <div className="rounded-2xl bg-card/80 border border-border px-4 py-3 text-center">
-              <div className="font-mono text-lg font-extrabold text-foreground">Win / Mac / Linux</div>
-              <div className="text-xs text-muted-foreground mt-0.5">Native Toolchains</div>
+            <div className="lg:col-span-6">
+              <HeroCodeShowcase />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Dual Learning Tracks Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      {/* INTERACTIVE COMPILER PIPELINE */}
+      <section className="border-b border-border bg-card/40">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-16">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div className="space-y-1.5">
+              <div className="text-xs font-mono text-[var(--accent)]">Compiler internals</div>
+              <h2 className="text-2xl sm:text-3xl font-medium text-foreground tracking-tight">
+                From source text to bytecode VM
+              </h2>
+            </div>
+            <Link href="/docs" className="text-xs font-medium text-[var(--accent)] hover:underline inline-flex items-center gap-1">
+              <span>Read language docs</span>
+              <ArrowRight className="w-3.5 h-3.5 stroke-[1.5]" />
+            </Link>
+          </div>
+          <ArchitecturePipeline />
+        </div>
+      </section>
+
+      {/* DUAL LEARNING TRACKS */}
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-20 border-b border-border">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div className="space-y-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+            <span className="text-xs font-mono text-[var(--accent)]">
               VSS Academy
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-              Choose Your Learning Track
+            <h2 className="text-2xl sm:text-3xl font-medium text-foreground tracking-tight">
+              Choose your learning track
             </h2>
-            <p className="text-muted-foreground text-sm sm:text-base max-w-2xl">
+            <p className="text-muted-foreground text-sm max-w-2xl">
               Whether you are writing your first line of code or coming from Python, C, or Go, start on the path tailored to your experience.
             </p>
           </div>
           <Link
             href="/roadmap/learning"
-            className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline inline-flex items-center gap-1 shrink-0"
+            className="text-xs font-medium text-[var(--accent)] hover:underline inline-flex items-center gap-1 shrink-0"
           >
-            <span>View Full 8-Stage Roadmap</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <span>View 8-stage roadmap</span>
+            <ArrowRight className="w-3.5 h-3.5 stroke-[1.5]" />
           </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-3xl bg-card border border-cyan-500/40 p-8 flex flex-col justify-between gap-6 shadow-lg">
-            <div className="space-y-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30">
-                <BookOpen className="w-3.5 h-3.5" /> Beginner Friendly
-              </span>
-              <h3 className="text-2xl font-extrabold text-foreground">Start from Absolute Zero</h3>
+          <div className="rounded-xl bg-card border border-border p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="space-y-2.5">
+              <div className="text-xs font-mono text-[var(--accent)]">Track 01 · Beginner</div>
+              <h3 className="text-xl font-medium text-foreground">Start from absolute zero</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
                 No prior programming background needed. Understand what code, variables, conditions, loops, and functions mean in plain English before writing full VSS programs.
               </p>
@@ -193,26 +164,24 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/learn/from-scratch"
-                className="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:from-cyan-400 hover:to-sky-300 text-slate-950 font-bold text-sm transition inline-flex items-center gap-2"
+                className="h-10 px-4 rounded-lg bg-foreground text-background hover:opacity-90 font-medium text-sm transition-opacity inline-flex items-center gap-2"
               >
-                <span>First Concepts</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>First concepts</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.5]" />
               </Link>
               <Link
                 href="/learn/beginner"
-                className="px-5 py-3 rounded-xl bg-muted hover:bg-border/60 text-foreground font-semibold text-sm transition"
+                className="h-10 px-4 rounded-lg bg-muted hover:opacity-90 text-foreground font-medium text-sm transition-opacity inline-flex items-center"
               >
-                12 Beginner Lessons
+                12 beginner lessons
               </Link>
             </div>
           </div>
 
-          <div className="rounded-3xl bg-card border border-border p-8 flex flex-col justify-between gap-6 shadow-lg">
-            <div className="space-y-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-500 dark:text-indigo-300 border border-indigo-500/30">
-                <Zap className="w-3.5 h-3.5" /> Experienced Engineers
-              </span>
-              <h3 className="text-2xl font-extrabold text-foreground">30-Minute Fast Track</h3>
+          <div className="rounded-xl bg-card border border-border p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="space-y-2.5">
+              <div className="text-xs font-mono text-muted-foreground">Track 02 · Experienced engineers</div>
+              <h3 className="text-xl font-medium text-foreground">30-minute fast track</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
                 Already know Python, C, Rust, or Go? Jump straight into the syntax cheat sheet, formal grammar spec, concurrency engine, and DSA implementations.
               </p>
@@ -220,103 +189,100 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/cheatsheet"
-                className="px-5 py-3 rounded-xl bg-foreground text-background hover:opacity-90 font-bold text-sm transition inline-flex items-center gap-2"
+                className="h-10 px-4 rounded-lg bg-muted hover:opacity-90 text-foreground border border-border font-medium text-sm transition-opacity inline-flex items-center gap-2"
               >
-                <span>Syntax Cheat Sheet</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Syntax cheat sheet</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.5]" />
               </Link>
               <Link
                 href="/language"
-                className="px-5 py-3 rounded-xl bg-muted hover:bg-border/60 text-foreground font-semibold text-sm transition"
+                className="h-10 px-4 rounded-lg bg-background hover:bg-muted text-foreground border border-border font-medium text-sm transition-colors inline-flex items-center"
               >
-                Grammar Manual
+                Grammar manual
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Architecture Bento Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center space-y-3 mb-12">
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
-            Language Architecture
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-            Why Developers Choose VSS
-          </h2>
-          <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto">
-            Readable English syntax on top of a rock-solid C11 bytecode runtime and batteries-included standard library.
-          </p>
-        </div>
+      {/* ARCHITECTURE CAPABILITIES INDEX (Asymmetric 5/7 split) */}
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-20 border-b border-border">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-5 space-y-4">
+            <div className="text-xs font-mono text-[var(--accent)]">Runtime &amp; stdlib</div>
+            <h2 className="text-2xl sm:text-3xl font-medium text-foreground tracking-tight leading-snug">
+              Built for systems, web backends, and media
+            </h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Every VSS program runs on a portable C11 runtime with an interactive REPL, an LSP server, lockfile dependency resolution, and native binary buffer primitives.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {ARCHITECTURE_PILLARS.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <div
-                key={pillar.title}
-                className="p-6 rounded-2xl bg-card border border-border hover:border-cyan-500/40 transition shadow-sm space-y-3"
-              >
-                <div className={`w-10 h-10 rounded-xl border flex items-center justify-center ${pillar.accent}`}>
-                  <Icon className="w-5 h-5" />
+          <div className="lg:col-span-7 divide-y divide-border border-t border-b border-border">
+            {ARCHITECTURE_PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div key={pillar.title} className="py-5 flex items-start gap-4">
+                  <Icon className="w-4 h-4 stroke-[1.5] text-muted-foreground shrink-0 mt-1" />
+                  <div className="space-y-1">
+                    <h3 className="text-sm font-medium text-foreground">{pillar.title}</h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{pillar.desc}</p>
+                  </div>
                 </div>
-                <h3 className="text-lg font-bold text-foreground">{pillar.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{pillar.desc}</p>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Explore Platform Cards */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* EXPLORE PLATFORM DIRECTORY */}
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Link
             href="/capabilities"
-            className="p-6 rounded-2xl bg-card border border-border hover:border-cyan-500/50 transition group space-y-2"
+            className="p-5 rounded-xl bg-card border border-border hover:bg-muted transition-colors group space-y-2"
           >
-            <div className="flex items-center justify-between text-cyan-500">
-              <Code2 className="w-5 h-5" />
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            <div className="flex items-center justify-between text-muted-foreground">
+              <Code2 className="w-4 h-4 stroke-[1.5]" />
+              <ArrowRight className="w-4 h-4 stroke-[1.5] group-hover:translate-x-0.5 transition-transform" />
             </div>
-            <h3 className="font-bold text-foreground">Python Parity Matrix</h3>
+            <h3 className="text-sm font-medium text-foreground">Python parity matrix</h3>
             <p className="text-xs text-muted-foreground">DataFrames, Autograd, Linear Algebra &amp; Web APIs.</p>
           </Link>
 
           <Link
             href="/dsa"
-            className="p-6 rounded-2xl bg-card border border-border hover:border-cyan-500/50 transition group space-y-2"
+            className="p-5 rounded-xl bg-card border border-border hover:bg-muted transition-colors group space-y-2"
           >
-            <div className="flex items-center justify-between text-emerald-500">
-              <Cpu className="w-5 h-5" />
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            <div className="flex items-center justify-between text-muted-foreground">
+              <Cpu className="w-4 h-4 stroke-[1.5]" />
+              <ArrowRight className="w-4 h-4 stroke-[1.5] group-hover:translate-x-0.5 transition-transform" />
             </div>
-            <h3 className="font-bold text-foreground">Algorithms &amp; DSA</h3>
+            <h3 className="text-sm font-medium text-foreground">Algorithms &amp; DSA</h3>
             <p className="text-xs text-muted-foreground">Sorting, searching, recursion &amp; complexity guides.</p>
           </Link>
 
           <Link
             href="/database"
-            className="p-6 rounded-2xl bg-card border border-border hover:border-cyan-500/50 transition group space-y-2"
+            className="p-5 rounded-xl bg-card border border-border hover:bg-muted transition-colors group space-y-2"
           >
-            <div className="flex items-center justify-between text-indigo-400">
-              <Database className="w-5 h-5" />
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            <div className="flex items-center justify-between text-muted-foreground">
+              <Database className="w-4 h-4 stroke-[1.5]" />
+              <ArrowRight className="w-4 h-4 stroke-[1.5] group-hover:translate-x-0.5 transition-transform" />
             </div>
-            <h3 className="font-bold text-foreground">SQLite &amp; Backend</h3>
+            <h3 className="text-sm font-medium text-foreground">SQLite &amp; backend</h3>
             <p className="text-xs text-muted-foreground">Native SQL queries, HTTP routers &amp; microservices.</p>
           </Link>
 
           <Link
             href="/install"
-            className="p-6 rounded-2xl bg-card border border-border hover:border-cyan-500/50 transition group space-y-2"
+            className="p-5 rounded-xl bg-card border border-border hover:bg-muted transition-colors group space-y-2"
           >
-            <div className="flex items-center justify-between text-amber-400">
-              <Download className="w-5 h-5" />
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            <div className="flex items-center justify-between text-muted-foreground">
+              <Download className="w-4 h-4 stroke-[1.5]" />
+              <ArrowRight className="w-4 h-4 stroke-[1.5] group-hover:translate-x-0.5 transition-transform" />
             </div>
-            <h3 className="font-bold text-foreground">Install VSS CLI</h3>
+            <h3 className="text-sm font-medium text-foreground">Install VSS CLI</h3>
             <p className="text-xs text-muted-foreground">WinGet, GitHub Releases, Linux &amp; macOS source.</p>
           </Link>
         </div>

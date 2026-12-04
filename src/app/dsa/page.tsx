@@ -1,38 +1,38 @@
 import React from "react";
 import Link from "next/link";
-import { Cpu, Terminal, BookOpen, Layers, Sparkles } from "lucide-react";
+import { Cpu, Terminal, BookOpen, Layers, Code2 } from "lucide-react";
 import { DSA_TOPICS } from "@/lib/vss-dsa-programs";
 import { CodeBlock } from "@/components/ui/CodeBlock";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = {
-  title: "Data Structures & Algorithms in VSS (DSA Course)",
-  description: "Learn arrays, strings, searching, sorting, recursion, stacks, queues, hash maps, and dynamic programming implemented in VSS.",
+ title: "Data Structures & Algorithms in VSS (DSA Course)",
+ description: "Learn arrays, strings, searching, sorting, recursion, stacks, queues, hash maps, and dynamic programming implemented in VSS.",
 };
 
 export default function DsaPage() {
-  return (
+ return (
     <div className="container mx-auto px-4 py-12 max-w-5xl space-y-12 font-sans">
       <JsonLd />
 
       <div className="space-y-4 text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 text-xs font-semibold rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 text-xs font-semibold rounded-full bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/40">
           <Cpu className="w-3.5 h-3.5" /> DSA in VSS
         </div>
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-100">
-          Data Structures & Algorithms in VSS
+        <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-slate-100">
+ Data Structures & Algorithms in VSS
         </h1>
         <p className="text-slate-400 text-lg leading-relaxed">
-          Master computer science fundamentals and algorithmic problem solving using VSS.
+ Master computer science fundamentals and algorithmic problem solving using VSS.
         </p>
       </div>
 
       <div className="space-y-8">
         {DSA_TOPICS.map((t) => (
-          <div key={t.id} className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8 space-y-4 shadow-xl">
+          <div key={t.id} className="bg-slate-900/80 border border-slate-800 rounded-xl p-8 space-y-4 ">
             <div className="flex justify-between items-center">
               <h2 className="text-2xl font-bold text-slate-100">{t.title}</h2>
-              <span className="px-3 py-1 text-xs font-mono font-bold rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+              <span className="px-3 py-1 text-xs font-mono font-bold rounded-full bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/40">
                 {t.difficulty}
               </span>
             </div>
@@ -41,7 +41,7 @@ export default function DsaPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs text-slate-300">
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                <div className="text-cyan-400 font-bold">Time Complexity</div>
+                <div className="text-[var(--accent)] font-bold">Time Complexity</div>
                 <div>{t.timeComplexity}</div>
               </div>
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">

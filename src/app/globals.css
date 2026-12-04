@@ -3,29 +3,29 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #fafafa;
+  --foreground: #171717;
   --card: #ffffff;
-  --card-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --border: #e2e8f0;
-  --input: #cbd5e1;
-  --accent: #0891b2;
-  --accent-soft: rgba(8, 145, 178, 0.1);
+  --card-foreground: #171717;
+  --muted: #f4f4f5;
+  --muted-foreground: #525252;
+  --border: rgba(23, 23, 23, 0.08);
+  --input: rgba(23, 23, 23, 0.14);
+  --accent: #b86f16;
+  --accent-soft: rgba(184, 111, 22, 0.1);
 }
 
 .dark {
-  --background: #060a14;
-  --foreground: #f1f5f9;
-  --card: #0c1324;
-  --card-foreground: #f8fafc;
-  --muted: #111b33;
-  --muted-foreground: #94a3b8;
-  --border: #1e293b;
-  --input: #334155;
-  --accent: #22d3ee;
-  --accent-soft: rgba(34, 211, 238, 0.12);
+  --background: #141415;
+  --foreground: #ededed;
+  --card: #19191b;
+  --card-foreground: #ededed;
+  --muted: #232325;
+  --muted-foreground: #a1a1a6;
+  --border: rgba(237, 237, 237, 0.08);
+  --input: rgba(237, 237, 237, 0.14);
+  --accent: #e5a045;
+  --accent-soft: rgba(229, 160, 69, 0.12);
 }
 
 @theme inline {
@@ -61,13 +61,6 @@ body {
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.28);
-  color: inherit;
-}
-
-.bg-grid-surface {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 36px 36px;
+  background: var(--accent);
+  color: #141415;
 }

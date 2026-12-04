@@ -1,12 +1,12 @@
 import React from "react";
 import Link from "next/link";
-import { Sparkles, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Code2, ArrowRight, CheckCircle2 } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { VSS_CREATOR } from "@/lib/vss-data";
 
 export const metadata = {
-  title: "VSS Developer Learning Roadmap — Step-by-Step Trajectory",
-  description: "Complete progression path from VSS Beginner to Software Architect.",
+ title: "VSS Developer Learning Roadmap — Step-by-Step Trajectory",
+ description: "Complete progression path from VSS Beginner to Software Architect.",
 };
 
 const STAGES = [
@@ -21,26 +21,26 @@ const STAGES = [
 ];
 
 export default function DeveloperRoadmapPage() {
-  return (
+ return (
     <div className="container mx-auto px-4 py-12 max-w-5xl space-y-12 font-sans">
       <JsonLd />
 
       <div className="space-y-4 text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 text-xs font-semibold rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-          <Sparkles className="w-3.5 h-3.5" /> Learning Trajectory
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 text-xs font-semibold rounded-full bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/40">
+          <Code2 className="w-3.5 h-3.5" /> Learning Trajectory
         </div>
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-100">
-          VSS Developer Learning Roadmap
+        <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-slate-100">
+ VSS Developer Learning Roadmap
         </h1>
         <p className="text-slate-400 text-lg leading-relaxed">
-          The step-by-step path designed by creator <strong className="text-cyan-400">{VSS_CREATOR.name}</strong> to master software development with VSS.
+ The step-by-step path designed by creator <strong className="text-[var(--accent)]">{VSS_CREATOR.name}</strong> to master software development with VSS.
         </p>
       </div>
 
       <div className="space-y-6 max-w-3xl mx-auto">
         {STAGES.map((s) => (
-          <div key={s.step} className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex items-start gap-4 shadow-lg">
-            <span className="w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center font-mono text-cyan-400 font-bold shrink-0">
+          <div key={s.step} className="bg-slate-900/80 border border-slate-800 rounded-xl p-6 flex items-start gap-4 ">
+            <span className="w-8 h-8 rounded-full bg-[var(--accent-soft)] border border-[var(--accent)]/40 flex items-center justify-center font-mono text-[var(--accent)] font-bold shrink-0">
               {s.step}
             </span>
             <div className="space-y-1">

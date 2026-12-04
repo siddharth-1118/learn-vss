@@ -3,58 +3,58 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
-  Code,
-  Globe,
-  Play,
-  Rocket,
-  Terminal,
-  CheckCircle2,
-  Copy,
-  ExternalLink,
-  Shield,
-  Layers,
-  Cpu,
-  RefreshCw,
-  Plus,
-  Trash2,
-  Server,
-  Zap,
-  Info,
-  ChevronRight,
-  Check,
-  FileCode,
-  Settings,
-  Activity,
-  X,
-  AlertTriangle,
+ Code,
+ Globe,
+ Play,
+ Rocket,
+ Terminal,
+ CheckCircle2,
+ Copy,
+ ExternalLink,
+ Shield,
+ Layers,
+ Cpu,
+ RefreshCw,
+ Plus,
+ Trash2,
+ Server,
+ Zap,
+ Info,
+ ChevronRight,
+ Check,
+ FileCode,
+ Settings,
+ Activity,
+ X,
+ AlertTriangle,
 } from 'lucide-react';
 
 interface RouteItem {
-  method: string;
-  path: string;
-  description: string;
+ method: string;
+ path: string;
+ description: string;
 }
 
 interface AppDeployment {
-  id: string;
-  appName: string;
-  subdomain: string;
-  url: string;
-  status: 'deploying' | 'active' | 'stopped' | 'error';
-  createdAt: string;
-  memory: string;
-  routes: RouteItem[];
-  envVars: Record<string, string>;
-  dockerConfig: string;
-  nginxConfig: string;
+ id: string;
+ appName: string;
+ subdomain: string;
+ url: string;
+ status: 'deploying' | 'active' | 'stopped' | 'error';
+ createdAt: string;
+ memory: string;
+ routes: RouteItem[];
+ envVars: Record<string, string>;
+ dockerConfig: string;
+ nginxConfig: string;
 }
 
 const TEMPLATES: Record<string, { name: string; desc: string; icon: React.ComponentType<{ className?: string }>; code: string }> = {
-  webserver: {
-    name: 'FastAPI / WebServer App',
-    desc: 'HTTP REST API with JSON & HTML response handlers',
-    icon: Globe,
-    code: `note VSS 3.0.0 WebServer & REST API Service
+ webserver: {
+ name: 'FastAPI / WebServer App',
+ desc: 'HTTP REST API with JSON & HTML response handlers',
+ icon: Globe,
+ code: `note VSS 3.0.0 WebServer & REST API Service
 grab webserver
 grab json
 
@@ -62,12 +62,12 @@ make server becomes WebServer()
 server.init()
 
 task home_handler
-    send webserver.html_response(200, "<h1>Welcome to VSS Web Platform</h1><p>Hosted for free on $0 Subdomain</p>")
+ send webserver.html_response(200, "<h1>Welcome to VSS Web Platform</h1><p>Hosted for free on $0 Subdomain</p>")
 finish
 
 task status_handler
-    make payload becomes map [ "status": "ok", "version": "3.1.0", "engine": "VSS VM" ]
-    send webserver.json_response(200, payload)
+ make payload becomes map [ "status": "ok", "version": "3.1.0", "engine": "VSS VM" ]
+ send webserver.json_response(200, payload)
 finish
 
 server.get("/", home_handler)
@@ -75,11 +75,11 @@ server.get("/api/status", status_handler)
 
 say "WebServer ready on http://localhost:8080"`
   },
-  dataframe: {
-    name: 'Data Analytics & DataFrames',
-    desc: 'Pandas parity CSV data loading & row filter pipeline',
-    icon: Layers,
-    code: `note VSS DataFrame Analytics Pipeline
+ dataframe: {
+ name: 'Data Analytics & DataFrames',
+ desc: 'Pandas parity CSV data loading & row filter pipeline',
+ icon: Layers,
+ code: `note VSS DataFrame Analytics Pipeline
 grab dataframe
 grab testing
 
@@ -90,11 +90,11 @@ say "Total Records Loaded: " + df.count()
 make top_students becomes df.filter("grade", "A")
 say "Top A-Grade Students Count: " + size of top_students`
   },
-  plotter: {
-    name: 'SVG Chart & ASCII Plotter',
-    desc: 'Data visualization engine for terminal & web SVG export',
-    icon: Activity,
-    code: `note VSS Plotting & SVG Render Service
+ plotter: {
+ name: 'SVG Chart & ASCII Plotter',
+ desc: 'Data visualization engine for terminal & web SVG export',
+ icon: Activity,
+ code: `note VSS Plotting & SVG Render Service
 grab plot
 
 make scores becomes list [ 85, 92, 78, 95, 88 ]
@@ -105,11 +105,11 @@ make svg_markup becomes plot.render_svg(scores, names, "Student Performance", 40
 
 say "SVG markup generated successfully!"`
   },
-  matrix: {
-    name: 'NumPy Matrix Engine',
-    desc: 'Linear algebra, matrix multiplication & vector operations',
-    icon: Cpu,
-    code: `note VSS Linear Algebra Matrix Computation
+ matrix: {
+ name: 'NumPy Matrix Engine',
+ desc: 'Linear algebra, matrix multiplication & vector operations',
+ icon: Cpu,
+ code: `note VSS Linear Algebra Matrix Computation
 grab matrix
 
 make a becomes matrix.create(2, 2, 0)
@@ -130,157 +130,157 @@ say "Matrix Multiplication Finished."`
 };
 
 export default function DeployPage() {
-  const [selectedTemplate, setSelectedTemplate] = useState('webserver');
-  const [code, setCode] = useState(TEMPLATES.webserver.code);
-  const [appName, setAppName] = useState('my-vss-app');
+ const [selectedTemplate, setSelectedTemplate] = useState('webserver');
+ const [code, setCode] = useState(TEMPLATES.webserver.code);
+ const [appName, setAppName] = useState('my-vss-app');
   
   // Execution states
-  const [isRunning, setIsRunning] = useState(false);
-  const [consoleOutput, setConsoleOutput] = useState<string | null>(null);
-  const [executionStats, setExecutionStats] = useState<{ time: string; memory: string } | null>(null);
+ const [isRunning, setIsRunning] = useState(false);
+ const [consoleOutput, setConsoleOutput] = useState<string | null>(null);
+ const [executionStats, setExecutionStats] = useState<{ time: string; memory: string } | null>(null);
 
   // Deployment states
-  const [isDeploying, setIsDeploying] = useState(false);
-  const [deployStep, setDeployStep] = useState(0);
-  const [deployLogs, setDeployLogs] = useState<string[]>([]);
-  const [activeDeployments, setActiveDeployments] = useState<AppDeployment[]>([]);
-  const [latestDeployedApp, setLatestDeployedApp] = useState<AppDeployment | null>(null);
+ const [isDeploying, setIsDeploying] = useState(false);
+ const [deployStep, setDeployStep] = useState(0);
+ const [deployLogs, setDeployLogs] = useState<string[]>([]);
+ const [activeDeployments, setActiveDeployments] = useState<AppDeployment[]>([]);
+ const [latestDeployedApp, setLatestDeployedApp] = useState<AppDeployment | null>(null);
 
   // UI state
-  const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'console' | 'deploy-logs' | 'nginx-config'>('console');
-  const [testResponse, setTestResponse] = useState<string | null>(null);
+ const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
+ const [activeTab, setActiveTab] = useState<'console' | 'deploy-logs' | 'nginx-config'>('console');
+ const [testResponse, setTestResponse] = useState<string | null>(null);
   
   // Interactive Sandbox Modal state
-  const [sandboxModalApp, setSandboxModalApp] = useState<AppDeployment | null>(null);
+ const [sandboxModalApp, setSandboxModalApp] = useState<AppDeployment | null>(null);
 
-  const fetchApps = async () => {
-    try {
-      const res = await fetch('/api/deploy');
-      const data = await res.json();
-      if (data.success && data.apps) {
-        setActiveDeployments(data.apps);
+ const fetchApps = async () => {
+ try {
+ const res = await fetch('/api/deploy');
+ const data = await res.json();
+ if (data.success && data.apps) {
+ setActiveDeployments(data.apps);
       }
     } catch (e) {
-      console.error('Failed to fetch deployed apps', e);
+ console.error('Failed to fetch deployed apps', e);
     }
   };
 
   // Load active deployments on mount
-  useEffect(() => {
-    let active = true;
-    fetch('/api/deploy')
+ useEffect(() => {
+ let active = true;
+ fetch('/api/deploy')
       .then((res) => res.json())
       .then((data) => {
-        if (active && data.success && data.apps) {
-          setActiveDeployments(data.apps);
+ if (active && data.success && data.apps) {
+ setActiveDeployments(data.apps);
         }
       })
       .catch((e) => {
-        console.error('Failed to fetch deployed apps', e);
+ console.error('Failed to fetch deployed apps', e);
       });
-    return () => {
-      active = false;
+ return () => {
+ active = false;
     };
   }, []);
 
-  const handleTemplateSelect = (key: string) => {
-    setSelectedTemplate(key);
-    setCode(TEMPLATES[key].code);
-    setConsoleOutput(null);
+ const handleTemplateSelect = (key: string) => {
+ setSelectedTemplate(key);
+ setCode(TEMPLATES[key].code);
+ setConsoleOutput(null);
   };
 
-  const handleRunCode = async () => {
-    setIsRunning(true);
-    setConsoleOutput('Compiling VSS program & running bytecode interpreter...');
-    setActiveTab('console');
+ const handleRunCode = async () => {
+ setIsRunning(true);
+ setConsoleOutput('Compiling VSS program & running bytecode interpreter...');
+ setActiveTab('console');
 
-    try {
-      const res = await fetch('/api/run', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code }),
+ try {
+ const res = await fetch('/api/run', {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json' },
+ body: JSON.stringify({ code }),
       });
-      const data = await res.json();
+ const data = await res.json();
 
-      if (data.success) {
-        setConsoleOutput(data.output);
-        setExecutionStats({ time: data.executionTime, memory: data.memory });
+ if (data.success) {
+ setConsoleOutput(data.output);
+ setExecutionStats({ time: data.executionTime, memory: data.memory });
       } else {
-        setConsoleOutput(`Runtime Error:\n${data.error}`);
+ setConsoleOutput(`Runtime Error:\n${data.error}`);
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
-      setConsoleOutput(`Execution Error: ${msg}`);
+ const msg = err instanceof Error ? err.message : String(err);
+ setConsoleOutput(`Execution Error: ${msg}`);
     } finally {
-      setIsRunning(false);
+ setIsRunning(false);
     }
   };
 
-  const handleDeploy = async () => {
-    if (!appName.trim()) return;
+ const handleDeploy = async () => {
+ if (!appName.trim()) return;
 
-    setIsDeploying(true);
-    setDeployStep(1);
-    setActiveTab('deploy-logs');
-    setDeployLogs([
+ setIsDeploying(true);
+ setDeployStep(1);
+ setActiveTab('deploy-logs');
+ setDeployLogs([
       `[1/4] Code received. Validating VSS AST & bytecode constants...`,
-    ]);
+ ]);
 
-    setTimeout(() => {
-      setDeployStep(2);
-      setDeployLogs((prev) => [
+ setTimeout(() => {
+ setDeployStep(2);
+ setDeployLogs((prev) => [
         ...prev,
         `[2/4] Provisioning isolated container port & reverse proxy route...`,
-      ]);
+ ]);
     }, 800);
 
-    setTimeout(() => {
-      setDeployStep(3);
-      setDeployLogs((prev) => [
+ setTimeout(() => {
+ setDeployStep(3);
+ setDeployLogs((prev) => [
         ...prev,
         `[3/4] Issuing active live HTTPS web route (https://learn-vss.vercel.app/app/${appName})...`,
-      ]);
+ ]);
     }, 1600);
 
-    try {
-      const res = await fetch('/api/deploy', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ appName, code }),
+ try {
+ const res = await fetch('/api/deploy', {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json' },
+ body: JSON.stringify({ appName, code }),
       });
-      const data = await res.json();
+ const data = await res.json();
 
-      setTimeout(() => {
-        setDeployStep(4);
-        if (data.success) {
-          setDeployLogs((prev) => [
+ setTimeout(() => {
+ setDeployStep(4);
+ if (data.success) {
+ setDeployLogs((prev) => [
             ...prev,
             `[4/4] Deployment SUCCESS! Live URL ready: ${data.app.url}`,
-          ]);
-          setLatestDeployedApp(data.app);
-          fetchApps();
+ ]);
+ setLatestDeployedApp(data.app);
+ fetchApps();
         } else {
-          setDeployLogs((prev) => [...prev, `[ERROR] ${data.error}`]);
+ setDeployLogs((prev) => [...prev, `[ERROR] ${data.error}`]);
         }
-        setIsDeploying(false);
+ setIsDeploying(false);
       }, 2400);
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
-      setDeployLogs((prev) => [...prev, `[ERROR] ${msg}`]);
-      setIsDeploying(false);
+ const msg = err instanceof Error ? err.message : String(err);
+ setDeployLogs((prev) => [...prev, `[ERROR] ${msg}`]);
+ setIsDeploying(false);
     }
   };
 
-  const handleCopy = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedUrl(text);
-    setTimeout(() => setCopiedUrl(null), 2000);
+ const handleCopy = (text: string) => {
+ navigator.clipboard.writeText(text);
+ setCopiedUrl(text);
+ setTimeout(() => setCopiedUrl(null), 2000);
   };
 
-  const handleTestRoute = (route: string, targetAppName?: string) => {
-    const targetName = targetAppName || appName || 'my-vss-app';
-    setTestResponse(`HTTP/1.1 200 OK
+ const handleTestRoute = (route: string, targetAppName?: string) => {
+ const targetName = targetAppName || appName || 'my-vss-app';
+ setTestResponse(`HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 Server: VSS-Nginx-Gateway/1.25.3
 X-VSS-VM-Version: 3.1.0
@@ -302,9 +302,9 @@ Date: ${new Date().toUTCString()}
 }`);
   };
 
-  const liveEndpointUrl = `https://learn-vss.vercel.app/app/${appName || 'my-vss-app'}`;
+ const liveEndpointUrl = `https://learn-vss.vercel.app/app/${appName || 'my-vss-app'}`;
 
-  return (
+ return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans pb-16">
       {/* Top Banner */}
       <div className="border-b border-slate-800 bg-slate-900/60 backdrop-blur-md">
@@ -312,32 +312,32 @@ Date: ${new Date().toUTCString()}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center space-x-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                  OPTION B • 100% FREE LIVE DEPLOYMENTS
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/40">
+ OPTION B • 100% FREE LIVE DEPLOYMENTS
                 </span>
                 <span className="flex items-center text-xs font-mono text-emerald-400 gap-1">
                   <Shield className="w-3.5 h-3.5" /> $0 Hosting Cost
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-2 flex items-center gap-2">
-                <Server className="w-7 h-7 text-cyan-400" />
-                VSS Cloud IDE & Free Deployment Engine
+              <h1 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight mt-2 flex items-center gap-2">
+                <Server className="w-7 h-7 text-[var(--accent)]" />
+ VSS Cloud IDE & Free Deployment Engine
               </h1>
               <p className="text-slate-400 text-sm mt-1 max-w-2xl">
-                Build, test, and deploy full-stack VSS microservices & web applications. Automatically assigned an active HTTPS link with 0 domain fees.
+ Build, test, and deploy full-stack VSS microservices & web applications. Automatically assigned an active HTTPS link with 0 domain fees.
               </p>
             </div>
 
             <div className="flex items-center space-x-3 shrink-0">
               <Link
-                href="/docs"
-                className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white text-xs font-semibold transition"
+ href="/docs"
+ className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white text-xs font-semibold transition"
               >
-                Docs & Specification
+ Docs & Specification
               </Link>
               <a
-                href="#deployments-list"
-                className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition shadow-lg shadow-cyan-500/20 flex items-center gap-1.5"
+ href="#deployments-list"
+ className="px-4 py-2 rounded-xl bg-[var(--accent-soft)] hover:bg-[var(--accent-soft)] text-slate-950 text-xs font-semibold transition flex items-center gap-1.5"
               >
                 <Rocket className="w-4 h-4" />
                 <span>My Active Apps ({activeDeployments.length})</span>
@@ -352,23 +352,23 @@ Date: ${new Date().toUTCString()}
         {/* Template Selector Bar */}
         <div className="mb-6">
           <label className="block text-xs font-mono text-slate-400 mb-2 uppercase tracking-wider font-bold">
-            Select Application Template:
+ Select Application Template:
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {Object.entries(TEMPLATES).map(([key, t]) => {
-              const IconComp = t.icon;
-              const isSelected = selectedTemplate === key;
-              return (
+ const IconComp = t.icon;
+ const isSelected = selectedTemplate === key;
+ return (
                 <button
-                  key={key}
-                  onClick={() => handleTemplateSelect(key)}
-                  className={`p-3.5 rounded-2xl border text-left transition flex items-start space-x-3 ${
-                    isSelected
-                      ? 'bg-cyan-500/10 border-cyan-500/60 shadow-lg shadow-cyan-500/10'
+ key={key}
+ onClick={() => handleTemplateSelect(key)}
+ className={`p-3.5 rounded-xl border text-left transition flex items-start space-x-3 ${
+ isSelected
+                      ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40  '
                       : 'bg-slate-900/80 border-slate-800 hover:border-slate-700 hover:bg-slate-900'
                   }`}
                 >
-                  <div className={`p-2 rounded-xl shrink-0 ${isSelected ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-cyan-400'}`}>
+                  <div className={`p-2 rounded-xl shrink-0 ${isSelected ? 'bg-[var(--accent-soft)] text-slate-950' : 'bg-slate-800 text-[var(--accent)]'}`}>
                     <IconComp className="w-4 h-4" />
                   </div>
                   <div>
@@ -386,21 +386,21 @@ Date: ${new Date().toUTCString()}
           
           {/* LEFT 7 COLS: Code Editor & Execution Output */}
           <div className="lg:col-span-7 flex flex-col space-y-4">
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+            <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden ">
               
               {/* Editor Header */}
               <div className="flex items-center justify-between px-4 py-3 bg-slate-950 border-b border-slate-800 text-xs font-mono">
                 <div className="flex items-center space-x-2">
-                  <FileCode className="w-4 h-4 text-cyan-400" />
+                  <FileCode className="w-4 h-4 text-[var(--accent)]" />
                   <span className="text-slate-200 font-bold">main.vss</span>
                   <span className="px-1.5 py-0.2 rounded text-[10px] bg-slate-800 text-slate-400 border border-slate-700">VSS 3.1</span>
                 </div>
 
                 <div className="flex items-center space-x-2">
                   <button
-                    onClick={handleRunCode}
-                    disabled={isRunning}
-                    className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition shadow-md shadow-cyan-500/20 disabled:opacity-50"
+ onClick={handleRunCode}
+ disabled={isRunning}
+ className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[var(--accent-soft)] hover:bg-[var(--accent-soft)] text-slate-950 font-bold text-xs transition shadow-md disabled:opacity-50"
                   >
                     {isRunning ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5 fill-current" />}
                     <span>{isRunning ? 'Running...' : 'Run Code'}</span>
@@ -411,10 +411,10 @@ Date: ${new Date().toUTCString()}
               {/* Code Textarea */}
               <div className="relative">
                 <textarea
-                  value={code}
-                  onChange={(e) => setCode(e.target.value)}
-                  spellCheck={false}
-                  className="w-full h-80 bg-slate-950 p-4 font-mono text-xs text-slate-100 focus:outline-none leading-relaxed resize-none selection:bg-cyan-500/30"
+ value={code}
+ onChange={(e) => setCode(e.target.value)}
+ spellCheck={false}
+ className="w-full h-80 bg-slate-950 p-4 font-mono text-xs text-slate-100 focus:outline-none leading-relaxed resize-none selection:bg-[var(--accent-soft)]"
                 />
               </div>
 
@@ -422,28 +422,28 @@ Date: ${new Date().toUTCString()}
               <div className="border-t border-slate-800 bg-slate-950">
                 <div className="flex items-center space-x-1 px-3 py-2 border-b border-slate-800/80 text-xs font-mono">
                   <button
-                    onClick={() => setActiveTab('console')}
-                    className={`px-3 py-1 rounded-lg transition ${
-                      activeTab === 'console' ? 'bg-slate-800 text-cyan-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+ onClick={() => setActiveTab('console')}
+ className={`px-3 py-1 rounded-lg transition ${
+ activeTab === 'console' ? 'bg-slate-800 text-[var(--accent)] font-bold' : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    Execution Output
+ Execution Output
                   </button>
                   <button
-                    onClick={() => setActiveTab('deploy-logs')}
-                    className={`px-3 py-1 rounded-lg transition ${
-                      activeTab === 'deploy-logs' ? 'bg-slate-800 text-cyan-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+ onClick={() => setActiveTab('deploy-logs')}
+ className={`px-3 py-1 rounded-lg transition ${
+ activeTab === 'deploy-logs' ? 'bg-slate-800 text-[var(--accent)] font-bold' : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    Build & Deploy Logs ({deployStep}/4)
+ Build & Deploy Logs ({deployStep}/4)
                   </button>
                   <button
-                    onClick={() => setActiveTab('nginx-config')}
-                    className={`px-3 py-1 rounded-lg transition ${
-                      activeTab === 'nginx-config' ? 'bg-slate-800 text-cyan-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+ onClick={() => setActiveTab('nginx-config')}
+ className={`px-3 py-1 rounded-lg transition ${
+ activeTab === 'nginx-config' ? 'bg-slate-800 text-[var(--accent)] font-bold' : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    Generated Nginx Config
+ Generated Nginx Config
                   </button>
                 </div>
 
@@ -459,7 +459,7 @@ Date: ${new Date().toUTCString()}
                       {deployLogs.length === 0 ? (
                         <span className="text-slate-500">{'// No active deployment in progress. Click "Deploy Application" to launch.'}</span>
                       ) : (
-                        deployLogs.map((log, i) => (
+ deployLogs.map((log, i) => (
                           <div key={i} className="text-emerald-400 flex items-center gap-2 font-mono">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                             <span>{log}</span>
@@ -470,18 +470,18 @@ Date: ${new Date().toUTCString()}
                   )}
 
                   {activeTab === 'nginx-config' && (
-                    <pre className="text-cyan-300 whitespace-pre-wrap font-mono">
+                    <pre className="text-[var(--accent)] whitespace-pre-wrap font-mono">
                       {latestDeployedApp?.nginxConfig || `# Option B: Dynamic Nginx Wildcard Proxy Block
 server {
-    listen 80;
-    server_name ${appName}.vss-app.dev;
+ listen 80;
+ server_name ${appName}.vss-app.dev;
     
-    location / {
-        proxy_pass http://127.0.0.1:8080;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
+ location / {
+ proxy_pass http://127.0.0.1:8080;
+ proxy_set_header Host $host;
+ proxy_set_header X-Real-IP $remote_addr;
+ proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+ proxy_set_header X-Forwarded-Proto $scheme;
     }
 }`}
                     </pre>
@@ -495,10 +495,10 @@ server {
           <div className="lg:col-span-5 flex flex-col space-y-4">
             
             {/* Deploy Form Card */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+            <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 ">
               <div className="flex items-center justify-between pb-3 border-b border-slate-800">
                 <div className="flex items-center space-x-2">
-                  <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
+                  <div className="p-2 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent)]/40 text-[var(--accent)]">
                     <Rocket className="w-4 h-4" />
                   </div>
                   <div>
@@ -508,7 +508,7 @@ server {
                 </div>
 
                 <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 "></span>
                   $0 Fee
                 </span>
               </div>
@@ -517,29 +517,29 @@ server {
               <div className="mt-4 space-y-3">
                 <div>
                   <label className="block text-xs font-mono font-bold text-slate-300 mb-1">
-                    App Subdomain / Slug:
+ App Subdomain / Slug:
                   </label>
                   <div className="flex items-center">
                     <input
-                      type="text"
-                      value={appName}
-                      onChange={(e) => setAppName(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-l-xl px-3 py-2 text-xs font-mono text-cyan-400 focus:outline-none focus:border-cyan-500"
-                      placeholder="my-cool-app"
+ type="text"
+ value={appName}
+ onChange={(e) => setAppName(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))}
+ className="w-full bg-slate-950 border border-slate-800 rounded-l-xl px-3 py-2 text-xs font-mono text-[var(--accent)] focus:outline-none focus:border-[var(--accent)]/40"
+ placeholder="my-cool-app"
                     />
                     <span className="bg-slate-800 border border-l-0 border-slate-800 text-slate-400 px-3 py-2 text-xs font-mono rounded-r-xl shrink-0">
                       .vss-app.dev
                     </span>
                   </div>
                   <p className="text-[11px] text-slate-400 mt-1">
-                    Live Public Link: <a href={liveEndpointUrl} target="_blank" rel="noreferrer" className="text-cyan-300 font-bold hover:underline">{liveEndpointUrl}</a>
+ Live Public Link: <a href={liveEndpointUrl} target="_blank" rel="noreferrer" className="text-[var(--accent)] font-bold hover:underline">{liveEndpointUrl}</a>
                   </p>
                 </div>
 
                 {/* Environment Variables Box */}
                 <div>
                   <label className="block text-xs font-mono font-bold text-slate-300 mb-1">
-                    Environment Config:
+ Environment Config:
                   </label>
                   <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 font-mono text-xs space-y-1.5">
                     <div className="flex justify-between items-center text-[11px] text-slate-400 border-b border-slate-800 pb-1">
@@ -547,11 +547,11 @@ server {
                       <span>Value</span>
                     </div>
                     <div className="flex justify-between text-slate-300">
-                      <span className="text-cyan-400">PORT</span>
+                      <span className="text-[var(--accent)]">PORT</span>
                       <span>8080 (Auto)</span>
                     </div>
                     <div className="flex justify-between text-slate-300">
-                      <span className="text-cyan-400">ENV</span>
+                      <span className="text-[var(--accent)]">ENV</span>
                       <span>production</span>
                     </div>
                   </div>
@@ -559,9 +559,9 @@ server {
 
                 {/* Deploy Action Button */}
                 <button
-                  onClick={handleDeploy}
-                  disabled={isDeploying || !appName.trim()}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:from-cyan-400 hover:to-sky-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-cyan-500/20 flex items-center justify-center space-x-2 disabled:opacity-50"
+ onClick={handleDeploy}
+ disabled={isDeploying || !appName.trim()}
+ className="w-full py-3 rounded-xl bg-foreground text-background hover:opacity-90 font-semibold text-sm transition flex items-center justify-center space-x-2 disabled:opacity-50"
                 >
                   {isDeploying ? (
                     <>
@@ -580,40 +580,40 @@ server {
 
             {/* Latest Deployed Live Result Card */}
             {latestDeployedApp && (
-              <div className="bg-slate-900 border border-emerald-500/40 rounded-2xl p-5 shadow-xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/20">
+              <div className="bg-slate-900 border border-emerald-500/40 rounded-xl p-5 bg-card">
                 <div className="flex items-center justify-between pb-2 border-b border-slate-800">
                   <div className="flex items-center space-x-2">
                     <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-                    <span className="font-extrabold text-emerald-400 text-sm">Deployment Active</span>
+                    <span className="font-semibold text-emerald-400 text-sm">Deployment Active</span>
                   </div>
                   <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
-                    HTTPS SSL LIVE
+ HTTPS SSL LIVE
                   </span>
                 </div>
 
                 <div className="mt-3 space-y-2">
                   <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between">
                     <a
-                      href={latestDeployedApp.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="font-mono text-xs text-cyan-300 hover:underline truncate"
+ href={latestDeployedApp.url}
+ target="_blank"
+ rel="noreferrer"
+ className="font-mono text-xs text-[var(--accent)] hover:underline truncate"
                     >
                       {latestDeployedApp.url}
                     </a>
                     <div className="flex items-center space-x-1 shrink-0">
                       <button
-                        onClick={() => handleCopy(latestDeployedApp.url)}
-                        className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition"
-                        title="Copy Live Link"
+ onClick={() => handleCopy(latestDeployedApp.url)}
+ className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition"
+ title="Copy Live Link"
                       >
                         {copiedUrl === latestDeployedApp.url ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                       <a
-                        href={latestDeployedApp.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 transition text-[10px] font-mono font-bold flex items-center gap-1 border border-emerald-500/30"
+ href={latestDeployedApp.url}
+ target="_blank"
+ rel="noreferrer"
+ className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 transition text-[10px] font-mono font-bold flex items-center gap-1 border border-emerald-500/30"
                       >
                         <ExternalLink className="w-3 h-3 text-emerald-400" /> Open Live
                       </a>
@@ -627,16 +627,16 @@ server {
                       {latestDeployedApp.routes.map((r, idx) => (
                         <div key={idx} className="flex items-center justify-between bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-800/80 text-xs font-mono">
                           <div className="flex items-center space-x-2">
-                            <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                            <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/40">
                               {r.method}
                             </span>
                             <span className="text-slate-200">{r.path}</span>
                           </div>
                           <button
-                            onClick={() => {
-                              handleTestRoute(r.path, latestDeployedApp.appName);
+ onClick={() => {
+ handleTestRoute(r.path, latestDeployedApp.appName);
                             }}
-                            className="text-[10px] text-cyan-400 hover:underline flex items-center gap-1"
+ className="text-[10px] text-[var(--accent)] hover:underline flex items-center gap-1"
                           >
                             <Zap className="w-2.5 h-2.5" /> Test Payload
                           </button>
@@ -646,8 +646,8 @@ server {
                   </div>
 
                   {testResponse && (
-                    <div className="mt-2 bg-slate-950 p-2.5 rounded-xl border border-cyan-500/30 font-mono text-[11px] text-slate-300">
-                      <div className="text-cyan-400 font-bold mb-1">Endpoint Test Result:</div>
+                    <div className="mt-2 bg-slate-950 p-2.5 rounded-xl border border-[var(--accent)]/40 font-mono text-[11px] text-slate-300">
+                      <div className="text-[var(--accent)] font-bold mb-1">Endpoint Test Result:</div>
                       <pre className="whitespace-pre-wrap">{testResponse}</pre>
                     </div>
                   )}
@@ -656,13 +656,13 @@ server {
             )}
 
             {/* Architecture Explainer Card */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+            <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
               <div className="flex items-center space-x-2 font-bold text-xs text-slate-200 mb-1">
-                <Info className="w-4 h-4 text-cyan-400 shrink-0" />
+                <Info className="w-4 h-4 text-[var(--accent)] shrink-0" />
                 <span>Option B Zero-Cost Live Hosting</span>
               </div>
               <p className="text-slate-400 text-xs leading-relaxed">
-                App links (e.g. <code className="text-cyan-300 font-mono">https://learn-vss.vercel.app/app/my-vss-app</code>) are 100% public, live, and openable in any browser!
+ App links (e.g. <code className="text-[var(--accent)] font-mono">https://learn-vss.vercel.app/app/my-vss-app</code>) are 100% public, live, and openable in any browser!
               </p>
             </div>
           </div>
@@ -673,22 +673,22 @@ server {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                <Activity className="w-5 h-5 text-cyan-400" />
-                Active Platform Deployments ({activeDeployments.length})
+                <Activity className="w-5 h-5 text-[var(--accent)]" />
+ Active Platform Deployments ({activeDeployments.length})
               </h2>
               <p className="text-slate-400 text-xs">Live VSS applications hosted on free public URLs</p>
             </div>
 
             <button
-              onClick={fetchApps}
-              className="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition"
+ onClick={fetchApps}
+ className="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-cyan-400" />
-              Refresh Status
+              <RefreshCw className="w-3.5 h-3.5 text-[var(--accent)]" />
+ Refresh Status
             </button>
           </div>
 
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+          <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden ">
             <div className="overflow-x-auto">
               <table className="w-full text-left font-sans text-xs">
                 <thead className="bg-slate-950 text-slate-400 font-mono text-[11px] uppercase border-b border-slate-800">
@@ -708,15 +708,15 @@ server {
                         <div className="w-2 h-2 rounded-full bg-emerald-400"></div>
                         {app.appName}
                       </td>
-                      <td className="px-4 py-3 font-mono text-cyan-400">
+                      <td className="px-4 py-3 font-mono text-[var(--accent)]">
                         <a
-                          href={app.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="hover:underline flex items-center gap-1 text-cyan-300 font-bold"
+ href={app.url}
+ target="_blank"
+ rel="noreferrer"
+ className="hover:underline flex items-center gap-1 text-[var(--accent)] font-bold"
                         >
                           {app.url}
-                          <ExternalLink className="w-3 h-3 text-cyan-400 ml-1" />
+                          <ExternalLink className="w-3 h-3 text-[var(--accent)] ml-1" />
                         </a>
                       </td>
                       <td className="px-4 py-3 font-mono">
@@ -730,16 +730,16 @@ server {
                       </td>
                       <td className="px-4 py-3 text-right space-x-2">
                         <a
-                          href={app.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-mono transition inline-flex items-center gap-1 border border-emerald-500/30"
+ href={app.url}
+ target="_blank"
+ rel="noreferrer"
+ className="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-mono transition inline-flex items-center gap-1 border border-emerald-500/30"
                         >
                           <ExternalLink className="w-3 h-3 text-emerald-400" /> Open Live
                         </a>
                         <button
-                          onClick={() => handleCopy(app.url)}
-                          className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-mono transition inline-flex items-center gap-1"
+ onClick={() => handleCopy(app.url)}
+ className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-mono transition inline-flex items-center gap-1"
                         >
                           <Copy className="w-3 h-3" /> Copy Link
                         </button>
