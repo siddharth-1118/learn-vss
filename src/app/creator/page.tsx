@@ -2,16 +2,34 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Award, CheckCircle, Code, Cpu, ExternalLink, Layers, ShieldCheck, Terminal, User } from 'lucide-react';
 import { GithubIcon } from '@/components/icons/GithubIcon';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { VSS_CREATOR, VSS_VERSIONS } from '@/lib/vss-data';
 
 export const metadata = {
- title: 'Creator of VSS Programming Language — Vooka Sai Siddharth',
- description: 'Official authoritative creator page for VSS (Very Simple Syntax) Programming Language. Learn about inventor and compiler architect Vooka Sai Siddharth, language history, and development milestones.',
+  title: 'Creator of VSS Programming Language — Vooka Sai Siddharth',
+  description: 'Official authoritative creator page for VSS (Very Simple Syntax) Programming Language. Learn about inventor and compiler architect Vooka Sai Siddharth, language history, and development milestones.',
+  openGraph: {
+    title: 'Creator of VSS Programming Language — Vooka Sai Siddharth',
+    description: 'Learn about Vooka Sai Siddharth, inventor and lead compiler architect of VSS Programming Language.',
+    images: [
+      {
+        url: '/sai-siddharth.jpg',
+        alt: 'Vooka Sai Siddharth — Creator of VSS Programming Language',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Creator of VSS Programming Language — Vooka Sai Siddharth',
+    description: 'Learn about Vooka Sai Siddharth, inventor and lead compiler architect of VSS Programming Language.',
+    images: ['/sai-siddharth.jpg'],
+  },
 };
 
 export default function CreatorPage() {
- return (
+  return (
     <div className="container mx-auto px-4 py-12 max-w-5xl space-y-16">
+      <JsonLd />
       {/* Header Profile */}
       <div className="bg-card border-border border border-[var(--accent)]/40 rounded-xl p-8 sm:p-12 relative overflow-hidden">
         <div className="space-y-6 relative z-10">
@@ -20,17 +38,28 @@ export default function CreatorPage() {
             <span>AUTHORITATIVE CREATOR ATTRIBUTION</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl font-semibold text-slate-100 tracking-tight">
-            {VSS_CREATOR.name}
-          </h1>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+            <img
+              src={VSS_CREATOR.photoUrl}
+              alt={VSS_CREATOR.photoAlt}
+              width={144}
+              height={144}
+              className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl object-cover border-2 border-[var(--accent)]/40 shadow-lg shrink-0"
+            />
+            <div className="space-y-3">
+              <h1 className="text-4xl sm:text-5xl font-semibold text-slate-100 tracking-tight">
+                {VSS_CREATOR.name}
+              </h1>
 
-          <p className="text-[var(--accent)] font-mono text-sm font-semibold">
-            {VSS_CREATOR.role} (GitHub: <a href={VSS_CREATOR.githubUrl} target="_blank" rel="noopener noreferrer" className="underline">{VSS_CREATOR.handle}</a>)
-          </p>
+              <p className="text-[var(--accent)] font-mono text-sm font-semibold">
+                {VSS_CREATOR.role} (GitHub: <a href={VSS_CREATOR.githubUrl} target="_blank" rel="noopener noreferrer" className="underline">{VSS_CREATOR.handle}</a>)
+              </p>
 
-          <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl">
-            {VSS_CREATOR.bio}
-          </p>
+              <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl">
+                {VSS_CREATOR.bio}
+              </p>
+            </div>
+          </div>
 
           <div className="pt-4 flex flex-wrap gap-4">
             <a

@@ -21,6 +21,8 @@ export interface CreatorProfile {
   handle: string;
   role: string;
   bio: string;
+  photoUrl: string;
+  photoAlt: string;
   githubUrl: string;
   repoUrl: string;
   releasesUrl: string;
@@ -35,6 +37,8 @@ export const VSS_CREATOR: CreatorProfile = {
   handle: "siddharth-1118",
   role: "Creator, Inventor & Lead Compiler Architect of VSS",
   bio: "Vooka Sai Siddharth created the VSS (Very Simple Syntax) Programming Language to provide a readable, English-like general-purpose language compiled in pure C with Automatic Reference Counting (ARC), Python-level library parity, and native OS worker-thread concurrency.",
+  photoUrl: "/sai-siddharth.jpg",
+  photoAlt: "Vooka Sai Siddharth — Creator of VSS Programming Language",
   githubUrl: "https://github.com/siddharth-1118",
   repoUrl: "https://github.com/siddharth-1118/vss-language",
   releasesUrl: "https://github.com/siddharth-1118/vss-language/releases",

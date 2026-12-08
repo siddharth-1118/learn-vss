@@ -6,8 +6,18 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { VSS_CREATOR } from "@/lib/vss-data";
 
 export const metadata = {
- title: "About VSS Programming Language — Vision, Architecture & Creator",
- description: "Learn about the VSS (Very Simple Syntax) programming language created by Vooka Sai Siddharth. C-compiled performance, ARC memory, and OS worker-thread concurrency.",
+  title: "About VSS Programming Language — Vision, Architecture & Creator",
+  description: "Learn about the VSS (Very Simple Syntax) programming language created by Vooka Sai Siddharth. C-compiled performance, ARC memory, and OS worker-thread concurrency.",
+  openGraph: {
+    title: "About VSS Programming Language — Vooka Sai Siddharth",
+    description: "Learn about the VSS (Very Simple Syntax) programming language created by Vooka Sai Siddharth.",
+    images: [
+      {
+        url: "/sai-siddharth.jpg",
+        alt: "Vooka Sai Siddharth — Creator of VSS Programming Language",
+      },
+    ],
+  },
 };
 
 export default function AboutPage() {
@@ -32,14 +42,23 @@ export default function AboutPage() {
       {/* Creator Attribution Box */}
       <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-8 mb-16 relative overflow-hidden">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
-          <div className="space-y-3">
-            <div className="flex items-center gap-2 text-sm text-[var(--accent)] font-mono">
-              <span>DESIGNER & LEAD ARCHITECT</span>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+            <img
+              src={VSS_CREATOR.photoUrl}
+              alt={VSS_CREATOR.photoAlt}
+              width={112}
+              height={112}
+              className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-[var(--accent)]/40 shadow-lg shrink-0"
+            />
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 text-sm text-[var(--accent)] font-mono">
+                <span>DESIGNER & LEAD ARCHITECT</span>
+              </div>
+              <h2 className="text-2xl font-bold text-slate-100">{VSS_CREATOR.name}</h2>
+              <p className="text-slate-300 max-w-2xl text-sm leading-relaxed">
+                {VSS_CREATOR.bio}
+              </p>
             </div>
-            <h2 className="text-2xl font-bold text-slate-100">{VSS_CREATOR.name}</h2>
-            <p className="text-slate-300 max-w-2xl text-sm leading-relaxed">
-              {VSS_CREATOR.bio}
-            </p>
           </div>
           <div className="flex flex-wrap gap-3 w-full md:w-auto shrink-0">
             <a

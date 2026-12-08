@@ -8,10 +8,12 @@ export function JsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Person',
  name: VSS_CREATOR.name,
- alternateName: VSS_CREATOR.handle,
+ alternateName: ['Sai Siddharth', VSS_CREATOR.handle],
  jobTitle: VSS_CREATOR.role,
  description: VSS_CREATOR.bio,
  url: 'https://learn-vss.vercel.app/creator',
+ image: 'https://learn-vss.vercel.app/sai-siddharth.jpg',
+ mainEntityOfPage: 'https://learn-vss.vercel.app/creator',
  sameAs: [
  VSS_CREATOR.githubUrl,
  VSS_CREATOR.repoUrl,
