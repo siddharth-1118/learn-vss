@@ -2,18 +2,18 @@
 // and VSS PQ-AEAD (SHAKE256-CTR + HMAC-SHA3-256), byte-for-byte compatible with
 // QuantumShield-Core c_core/src/pqc.c.
 
-const MASK64 = 0xffffffffffffffffn;
+const MASK64 = BigInt("0xffffffffffffffff");
 
 const KECCAK_RC: bigint[] = [
-  0x0000000000000001n, 0x0000000000008082n, 0x800000000000808an,
-  0x8000000080008000n, 0x000000000000808bn, 0x0000000080000001n,
-  0x8000000080008081n, 0x8000000000008009n, 0x000000000000008an,
-  0x0000000000000088n, 0x0000000080008009n, 0x000000008000000an,
-  0x000000008000808bn, 0x800000000000008bn, 0x8000000000008089n,
-  0x8000000000008003n, 0x8000000000008002n, 0x8000000000000080n,
-  0x000000000000800an, 0x800000008000000an, 0x8000000080008081n,
-  0x8000000000008080n, 0x0000000080000001n, 0x8000000080008008n,
-];
+  "0x0000000000000001", "0x0000000000008082", "0x800000000000808a",
+  "0x8000000080008000", "0x000000000000808b", "0x0000000080000001",
+  "0x8000000080008081", "0x8000000000008009", "0x000000000000008a",
+  "0x0000000000000088", "0x0000000080008009", "0x000000008000000a",
+  "0x000000008000808b", "0x800000000000008b", "0x8000000000008089",
+  "0x8000000000008003", "0x8000000000008002", "0x8000000000000080",
+  "0x000000000000800a", "0x800000008000000a", "0x8000000080008081",
+  "0x8000000000008080", "0x0000000080000001", "0x8000000080008008",
+].map((h) => BigInt(h));
 
 const KECCAK_ROT = [
   1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 2, 14,
@@ -25,9 +25,13 @@ const KECCAK_PILN = [
   15, 23, 19, 13, 12, 2, 20, 14, 22, 9, 6, 1,
 ];
 
+const ZERO64 = BigInt(0);
+const BITS64 = BigInt(64);
+const BYTE_MASK = BigInt(0xff);
+
 function rol64(x: bigint, n: number): bigint {
   const bn = BigInt(n);
-  return ((x << bn) | (x >> (64n - bn))) & MASK64;
+  return ((x << bn) | (x >> (BITS64 - bn))) & MASK64;
 }
 
 function keccakF1600(st: bigint[]): void {
@@ -58,7 +62,7 @@ function keccakF1600(st: bigint[]): void {
 }
 
 function load64LE(buf: Uint8Array, off: number): bigint {
-  let v = 0n;
+  let v = ZERO64;
   for (let i = 0; i < 8; i++) {
     v |= BigInt(buf[off + i]) << BigInt(8 * i);
   }
@@ -67,7 +71,7 @@ function load64LE(buf: Uint8Array, off: number): bigint {
 
 function store64LE(buf: Uint8Array, off: number, v: bigint): void {
   for (let i = 0; i < 8; i++) {
-    buf[off + i] = Number((v >> BigInt(8 * i)) & 0xffn);
+    buf[off + i] = Number((v >> BigInt(8 * i)) & BYTE_MASK);
   }
 }
 
@@ -77,7 +81,7 @@ function keccakAbsorbSqueeze(
   rate: number,
   domain: number
 ): Uint8Array {
-  const st = new Array<bigint>(25).fill(0n);
+  const st = new Array<bigint>(25).fill(ZERO64);
   const block = new Uint8Array(200);
   let offset = 0;
   let remaining = input.length;
