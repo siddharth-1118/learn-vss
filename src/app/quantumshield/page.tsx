@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink, Lock, ShieldAlert, ShieldCheck, Terminal } from 'lucide-react';
 import { CodeBlock } from '@/components/ui/CodeBlock';
+import { QuantumEncryptLab } from '@/components/quantumshield/QuantumEncryptLab';
 
 export const metadata: Metadata = {
   title: 'QuantumShield-Core — Post-Quantum Cryptography in VSS',
@@ -99,6 +100,9 @@ export default function QuantumShieldPage() {
           Encrypted traffic captured today using classical RSA or elliptic-curve key exchange can be stored and decrypted once cryptographically relevant quantum computers arrive. QuantumShield-Core replaces those primitives with NIST-standardized lattice and hash-based algorithms.
         </p>
       </section>
+
+      {/* Live Interactive Browser PQ-AEAD Lab */}
+      <QuantumEncryptLab />
 
       <section className="space-y-6">
         <h2 className="text-2xl font-medium text-foreground tracking-tight">Cryptographic Primitives</h2>
