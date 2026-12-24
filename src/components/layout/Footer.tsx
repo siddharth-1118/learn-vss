@@ -87,6 +87,18 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-muted-foreground">
               <li><Link href="/deploy" className="hover:text-foreground transition-colors">Cloud playground</Link></li>
+              <li><Link href="/quantumshield" className="hover:text-foreground transition-colors">Post-Quantum Cryptography</Link></li>
+              <li>
+                <a
+                  href="https://github.com/siddharth-1118/QuantumShield-Core"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-foreground transition-colors inline-flex items-center gap-1"
+                >
+                  <span>QuantumShield GitHub</span>
+                  <ExternalLink className="w-3 h-3 stroke-[1.5]" />
+                </a>
+              </li>
               <li><Link href="/capabilities" className="hover:text-foreground transition-colors">Python parity matrix</Link></li>
               <li><Link href="/install" className="hover:text-foreground transition-colors">WinGet: {VSS_CREATOR.wingetPackage}</Link></li>
               <li>

@@ -146,6 +146,15 @@ export function Navbar() {
             </Link>
 
             <Link
+              href="/quantumshield"
+              className={`px-3 py-1.5 rounded-md transition-colors whitespace-nowrap ${
+                pathname === '/quantumshield' ? 'bg-muted text-foreground font-medium' : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              QuantumShield
+            </Link>
+
+            <Link
               href="/capabilities"
               className={`px-3 py-1.5 rounded-md transition-colors whitespace-nowrap ${
                 pathname === '/capabilities' ? 'bg-muted text-foreground font-medium' : 'text-muted-foreground hover:text-foreground'
@@ -273,6 +282,9 @@ export function Navbar() {
             </Link>
             <Link href="/docs" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-sm text-muted-foreground hover:text-foreground">
               Docs
+            </Link>
+            <Link href="/quantumshield" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-sm text-muted-foreground hover:text-foreground">
+              QuantumShield
             </Link>
             <Link href="/capabilities" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-sm text-muted-foreground hover:text-foreground">
               Capabilities

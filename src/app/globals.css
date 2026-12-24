@@ -64,3 +64,24 @@ body {
   background: var(--accent);
   color: #141415;
 }
+
+@keyframes qsFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.qs-fade-up {
+  animation: qsFadeUp 0.5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qs-fade-up {
+    animation: none;
+  }
+}

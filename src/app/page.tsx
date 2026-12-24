@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { HeroCodeShowcase } from '@/components/home/HeroCodeShowcase';
 import { ArchitecturePipeline } from '@/components/home/ArchitecturePipeline';
+import { QuantumShieldSection } from '@/components/home/QuantumShieldSection';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { VSS_CREATOR } from '@/lib/vss-data';
 
@@ -61,6 +62,14 @@ export default function HomePage() {
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-12 pb-16 lg:pt-20 lg:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-6">
+              <Link
+                href="/quantumshield"
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-card hover:bg-muted border border-border text-xs font-mono text-[var(--accent)] transition-colors"
+              >
+                <span>NEW · QuantumShield PQC Inside</span>
+                <ArrowRight className="w-3 h-3 stroke-[1.5]" />
+              </Link>
+
               <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground tabular-nums">
                 <span className="text-[var(--accent)]">v3.4.0</span>
                 <span>·</span>
@@ -128,6 +137,9 @@ export default function HomePage() {
           <ArchitecturePipeline />
         </div>
       </section>
+
+      {/* QUANTUMSHIELD-CORE PQC SECTION (before VSS Academy) */}
+      <QuantumShieldSection />
 
       {/* DUAL LEARNING TRACKS */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-20 border-b border-border">
