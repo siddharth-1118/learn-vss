@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, ExternalLink, Lock, ShieldAlert, ShieldCheck, Terminal } from 'lucide-react';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { QuantumEncryptLab } from '@/components/quantumshield/QuantumEncryptLab';
+import { AiPromptCard } from '@/components/quantumshield/AiPromptCard';
 
 export const metadata: Metadata = {
   title: 'QuantumShield-Core — Post-Quantum Cryptography in VSS',
@@ -103,6 +104,9 @@ export default function QuantumShieldPage() {
 
       {/* Live Interactive Browser PQ-AEAD Lab */}
       <QuantumEncryptLab />
+
+      {/* Copy-Ready AI Implementation Prompt */}
+      <AiPromptCard />
 
       <section className="space-y-6">
         <h2 className="text-2xl font-medium text-foreground tracking-tight">Cryptographic Primitives</h2>
